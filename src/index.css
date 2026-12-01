@@ -217,3 +217,25 @@ input[type="checkbox"] { accent-color: #d97706; width: 1.15rem; height: 1.15rem;
 .academy-login .academy-install button,#login-container.academy-login a.text-brand-blue { color:#164da2; border-color:#164da2; }
 .academy-login .academy-install .text-stone-300 { color:#425572; }
 .academy-login .bg-\\[\\#FFF4E6\\] { background:#fff3c7!important; color:#10264a!important; }
+
+/* Visual QA: light catalogue contrast and consistent card alignment. */
+.academy-brand .academy-kicker { color:#174c9f; background:#eaf2ff; border-color:#c6d9f5!important; }
+.academy-brand .academy-kicker svg { color:#174c9f; }
+.academy-brand .academy-resume { background:#eaf2ff; color:#10264a; border-color:#bfd4f4!important; }
+.academy-brand .academy-resume .text-brand-yellow { color:#174c9f; }
+.academy-brand .academy-admin { color:#174c9f; background:#fff; border-color:#bfd4f4!important; }
+.academy-brand .academy-filters button { border-color:#cbdaf0!important; }
+.academy-brand .academy-filters button[aria-pressed="true"] { background:#164da2; color:white; border-color:#164da2!important; }
+.academy-brand .academy-install button { border-color:#a9c3eb!important; }
+.academy-brand .academy-course { display:flex; flex-direction:column; justify-content:flex-start; align-items:stretch; min-width:0; text-align:left; }
+.academy-brand .academy-course > div:first-child { min-width:0; width:100%; }
+.academy-brand .academy-course-bottom { margin-top:auto; padding-top:18px; }
+.academy-brand .academy-course .font-display { font-family:var(--font-sans)!important; letter-spacing:0; text-transform:none; }
+.academy-brand .academy-course h2 { font-size:1.15rem; line-height:1.35; }
+.academy-brand .academy-course .text-gray-500 { color:#425572!important; }
+.academy-brand .academy-course .border { border-color:#d5e0f0!important; }
+.academy-brand .academy-course .bg-brand-green { background:#08774e; }
+.academy-brand .academy-course[disabled] { opacity:1; }
+.academy-brand header .text-brand-yellow { color:#ffe37a; }
+.academy-brand header button { border-color:#54729d!important; }
+@media(min-width:1024px){ .academy-brand .academy-grid { grid-template-columns:repeat(3,minmax(0,1fr)); align-items:stretch; } }
