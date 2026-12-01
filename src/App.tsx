@@ -28,7 +28,7 @@ const IntroCourse = React.lazy(() => import('./components/IntroCourse'));
 import Login from './components/Login';
 import LearningHub from './components/LearningHub';
 import { MODULES_DATA } from './data/courseData';
-import { auth, db, isFirebaseConfigured } from './firebase';
+import { auth, db, isFirebaseConfigured, safeErrorCode } from './firebase';
 import {
   AcademyUser,
   CourseId,
@@ -147,13 +147,13 @@ export default function App() {
             setAuthLoading(false);
           },
           (error) => {
-            console.error('No se pudo leer el perfil:', error);
+            console.error('No se pudo leer el perfil:', safeErrorCode(error));
             setAuthError('No se pudo verificar tu autorización. Inténtalo nuevamente.');
             setAuthLoading(false);
           },
         );
       } catch (error) {
-        console.error('No se pudo crear la solicitud de acceso:', error);
+        console.error('No se pudo crear la solicitud de acceso:', safeErrorCode(error));
         setAuthError('No se pudo registrar tu solicitud. Revisa la conexión e inténtalo nuevamente.');
         setAuthLoading(false);
       }
@@ -214,7 +214,7 @@ export default function App() {
         setComments(nextComments);
       },
       (error) => {
-        console.error('No se pudo cargar el foro:', error);
+        console.error('No se pudo cargar el foro:', safeErrorCode(error));
         setComments([]);
       },
     );
@@ -255,7 +255,7 @@ export default function App() {
         setUsersLoading(false);
       },
       (error) => {
-        console.error('No se pudieron cargar los usuarios:', error);
+        console.error('No se pudieron cargar los usuarios:', safeErrorCode(error));
         setUsersError('No se pudieron cargar las solicitudes. Revisa las reglas de Firestore.');
         setUsersLoading(false);
       },
@@ -291,7 +291,7 @@ export default function App() {
         setProgressLoading(false);
       },
       (error) => {
-        console.error('No se pudo cargar el progreso general:', error);
+        console.error('No se pudo cargar el progreso general:', safeErrorCode(error));
         setProgressError('No se pudo cargar el progreso. Revisa las reglas de Firestore.');
         setProgressLoading(false);
       },
@@ -338,7 +338,7 @@ export default function App() {
             if (!existing.exists()) {
               transaction.set(progressRef, { ...cleanStats, updatedAt: serverTimestamp() });
             }
-          }).catch((error) => console.error('No se pudo inicializar el progreso:', error));
+          }).catch((error) => console.error('No se pudo inicializar el progreso:', safeErrorCode(error)));
           return;
         }
 
@@ -357,7 +357,7 @@ export default function App() {
         localStorage.setItem(storageKey, JSON.stringify(syncedStats));
       },
       (error) => {
-        console.error('No se pudo sincronizar el progreso:', error);
+        console.error('No se pudo sincronizar el progreso:', safeErrorCode(error));
         setStats(initialStats);
       },
     );
@@ -376,7 +376,7 @@ export default function App() {
       await signInWithPopup(auth, provider);
     } catch (error: any) {
       if (error?.code !== 'auth/popup-closed-by-user') {
-        console.error('Error al ingresar con Google:', error);
+        console.error('Error al ingresar con Google:', safeErrorCode(error));
         const errorCode = typeof error?.code === 'string' ? error.code : 'error-desconocido';
         const friendlyMessage: Record<string, string> = {
           'auth/popup-blocked': 'El navegador bloqueó la ventana de Google. Permite las ventanas emergentes y vuelve a intentarlo.',
@@ -426,7 +426,7 @@ export default function App() {
       });
       // The Firestore listener updates the UI and local cache after confirmation.
     } catch (error) {
-      console.error('No se pudo guardar el progreso:', error);
+      console.error('No se pudo guardar el progreso:', safeErrorCode(error));
       window.alert('No se pudo guardar el progreso. Comprueba tu conexión y vuelve a intentarlo.');
     }
   };
@@ -505,7 +505,7 @@ export default function App() {
         updatedAt: serverTimestamp(),
       });
     } catch (error) {
-      console.error('No se pudo actualizar el acceso:', error);
+      console.error('No se pudo actualizar el acceso:', safeErrorCode(error));
       setUsersError('No se pudo guardar el cambio. Inténtalo nuevamente.');
     } finally {
       setBusyUserUid('');
@@ -522,7 +522,7 @@ export default function App() {
         updatedAt: serverTimestamp(),
       });
     } catch (error) {
-      console.error('No se pudieron guardar los talleres:', error);
+      console.error('No se pudieron guardar los talleres:', safeErrorCode(error));
       setUsersError('No se pudieron guardar los permisos. Inténtalo nuevamente.');
     } finally {
       setBusyUserUid('');
