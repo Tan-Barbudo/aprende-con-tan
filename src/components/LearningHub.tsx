@@ -104,13 +104,15 @@ export default function LearningHub({ profile, modules, stats, onOpenCourse, onL
           <a href={import.meta.env.BASE_URL + 'talleres/'} className="inline-block mt-3 py-2 text-sm underline text-amber-300">Ver catálogo público de talleres</a></div><img className="academy-mascot" src={import.meta.env.BASE_URL + 'branding/tan.webp'} alt="Payaso Tan Barbudo" onError={e => { e.currentTarget.hidden = true; }} />
         </div>
 
+        {(profile.role === 'admin' || resumable) && <div className={`grid gap-3 mb-5 ${profile.role === 'admin' && resumable ? 'sm:grid-cols-[minmax(200px,0.35fr)_1fr]' : 'grid-cols-1'}`} aria-label="Acciones rápidas">
         {profile.role === 'admin' && (
-          <button onClick={onOpenAdmin} className="academy-admin mb-5 w-full sm:w-auto px-5 py-3 rounded-xl border border-brand-yellow font-bold text-sm text-brand-yellow">Panel de administración</button>
+          <button onClick={onOpenAdmin} className="academy-admin w-full min-h-16 px-5 py-3 rounded-xl border border-brand-yellow font-bold text-sm text-brand-yellow">Panel de administración</button>
         )}
-        {resumable && <button onClick={() => onOpenCourse(resumable.id)} className="academy-resume mb-6 w-full flex items-center justify-between gap-3 rounded-2xl bg-brand-yellow/10 border border-brand-yellow px-5 py-4 text-left">
+        {resumable && <button onClick={() => onOpenCourse(resumable.id)} className="academy-resume w-full min-h-16 flex items-center justify-between gap-3 rounded-2xl bg-brand-yellow/10 border border-brand-yellow px-5 py-4 text-left">
           <span><span className="block text-xs text-brand-yellow font-bold">CONTINÚA APRENDIENDO</span><span className="block font-bold mt-1">{resumable.label}</span></span><ArrowRight className="w-5 h-5 shrink-0"/>
         </button>}
-        <div className="academy-filters flex flex-wrap gap-2 mb-5" aria-label="Filtrar talleres">
+        </div>}
+        <div className="academy-filters flex flex-wrap gap-2 mb-5 border-b border-slate-200 pb-4" aria-label="Filtrar talleres">
           {([['all','Todos los talleres'],['mine','Mis talleres']] as const).map(([id,label]) =>
             <button key={id} aria-pressed={filter === id} onClick={() => setFilter(id)} className={`px-4 py-3 rounded-xl text-sm font-bold border ${filter === id ? 'bg-brand-yellow text-black' : 'bg-white'}`}>{label}</button>
           )}
