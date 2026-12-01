@@ -553,7 +553,7 @@ export default function App() {
     return (
       <div className="min-h-screen bg-[#FFFBF5] flex items-center justify-center">
         <div className="text-center">
-          <img src="/New-Curso-Globoflexia-Junio/logo.jpg" alt="Tan Barbudo" className="h-24 mx-auto object-contain" />
+          <img src={import.meta.env.BASE_URL + 'logo.jpg'} alt="Tan Barbudo" className="h-24 mx-auto object-contain" />
           <p className="mt-4 text-sm font-bold text-brand-dark">Verificando tu acceso…</p>
         </div>
       </div>
