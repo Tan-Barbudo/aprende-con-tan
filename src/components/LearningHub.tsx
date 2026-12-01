@@ -1,6 +1,6 @@
 import InstallApp from './InstallApp';
 import React from 'react';
-import { ArrowRight, CircleDot, Dices, Drama, HeartHandshake, LogOut, Sparkles } from 'lucide-react';
+import { ArrowRight, CircleDot, Dices, Drama, HeartHandshake, LogOut, Sparkles, Settings, BookOpen } from 'lucide-react';
 import { AcademyUser, LessonModule, UserStats, hasCourseAccess } from '../types';
 
 interface LearningHubProps {
@@ -104,17 +104,27 @@ export default function LearningHub({ profile, modules, stats, onOpenCourse, onL
           <a href={import.meta.env.BASE_URL + 'talleres/'} className="inline-block mt-3 py-2 text-sm underline text-amber-300">Ver catálogo público de talleres</a></div><img className="academy-mascot" src={import.meta.env.BASE_URL + 'branding/tan.webp'} alt="Payaso Tan Barbudo" onError={e => { e.currentTarget.hidden = true; }} />
         </div>
 
-        {(profile.role === 'admin' || resumable) && <div className={`grid gap-3 mb-5 ${profile.role === 'admin' && resumable ? 'sm:grid-cols-[minmax(200px,0.35fr)_1fr]' : 'grid-cols-1'}`} aria-label="Acciones rápidas">
-        {profile.role === 'admin' && (
-          <button onClick={onOpenAdmin} className="academy-admin w-full min-h-16 px-5 py-3 rounded-xl border border-brand-yellow font-bold text-sm text-brand-yellow">Panel de administración</button>
-        )}
-        {resumable && <button onClick={() => onOpenCourse(resumable.id)} className="academy-resume w-full min-h-16 flex items-center justify-between gap-3 rounded-2xl bg-brand-yellow/10 border border-brand-yellow px-5 py-4 text-left">
-          <span><span className="block text-xs text-brand-yellow font-bold">CONTINÚA APRENDIENDO</span><span className="block font-bold mt-1">{resumable.label}</span></span><ArrowRight className="w-5 h-5 shrink-0"/>
-        </button>}
-        </div>}
-        <div className="academy-filters flex flex-wrap gap-2 mb-5 border-b border-slate-200 pb-4" aria-label="Filtrar talleres">
+        {(profile.role === 'admin' || resumable) && <section className="mb-6" aria-label="Accesos rápidos">
+          <h2 className="academy-section-title">Accesos rápidos</h2>
+          <div className={`grid gap-3 ${profile.role === 'admin' && resumable ? 'sm:grid-cols-2' : 'grid-cols-1'}`}>
+            {profile.role === 'admin' && <button type="button" onClick={onOpenAdmin} className="academy-quick-card academy-quick-admin">
+              <span className="academy-quick-icon"><Settings className="w-6 h-6" aria-hidden="true" /></span>
+              <span className="academy-quick-title">Administración</span>
+              <span className="academy-quick-description">Gestiona alumnos y talleres.</span>
+              <span className="academy-quick-action">Ingresar <ArrowRight className="w-5 h-5" aria-hidden="true" /></span>
+            </button>}
+            {resumable && <button type="button" onClick={() => onOpenCourse(resumable.id)} className="academy-quick-card academy-quick-learn">
+              <span className="academy-quick-icon"><BookOpen className="w-6 h-6" aria-hidden="true" /></span>
+              <span className="academy-quick-title">Continúa aprendiendo</span>
+              <span className="academy-quick-description">Retoma tu taller de {resumable.label}.</span>
+              <span className="academy-quick-action">Continuar <ArrowRight className="w-5 h-5" aria-hidden="true" /></span>
+            </button>}
+          </div>
+        </section>}
+        <h2 className="academy-section-title">Explora tus talleres</h2>
+        <div className="academy-filters flex gap-2 mb-5" aria-label="Filtrar talleres">
           {([['all','Todos los talleres'],['mine','Mis talleres']] as const).map(([id,label]) =>
-            <button key={id} aria-pressed={filter === id} onClick={() => setFilter(id)} className={`px-4 py-3 rounded-xl text-sm font-bold border ${filter === id ? 'bg-brand-yellow text-black' : 'bg-white'}`}>{label}</button>
+            <button key={id} type="button" aria-pressed={filter === id} onClick={() => setFilter(id)} className={`flex-1 px-4 py-3 rounded-full text-sm font-bold border ${filter === id ? 'bg-brand-yellow text-black' : 'bg-white'}`}>{label}</button>
           )}
         </div>
         {filter === 'mine' && !globoflexiaAccess && visibleCourses.length === 0 && <p className="py-8 text-gray-500">Aún no tienes talleres disponibles. Solicita acceso al administrador.</p>}
