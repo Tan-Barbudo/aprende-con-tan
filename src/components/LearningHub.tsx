@@ -1,6 +1,6 @@
 import InstallApp from './InstallApp';
 import React from 'react';
-import { ArrowRight, CircleDot, Dices, Drama, HeartHandshake, LogOut, Sparkles } from 'lucide-react';
+import { ArrowRight, CircleDot, Dices, Drama, HeartHandshake, LogOut, Sparkles, Settings, BookOpen } from 'lucide-react';
 import { AcademyUser, LessonModule, UserStats, hasCourseAccess } from '../types';
 
 interface LearningHubProps {
@@ -58,8 +58,6 @@ const additionalCourses = [
 export default function LearningHub({ profile, modules, stats, onOpenCourse, onLogout, onOpenAdmin }: LearningHubProps) {
   const globoflexiaAccess = hasCourseAccess(profile, 'globoflexia');
   const availableModules = modules.filter((module) => Boolean(module.videoUrl));
-  const completedCount = stats.completedLessons.filter((id) => availableModules.some((module) => module.id === id)).length;
-  const progress = availableModules.length ? Math.round((completedCount / availableModules.length) * 100) : 0;
 
   const [filter, setFilter] = React.useState<'all' | 'mine'>('all');
   const visibleCourses = additionalCourses.filter(course => filter === 'all' || (course.available && hasCourseAccess(profile, course.id)));
@@ -71,7 +69,7 @@ export default function LearningHub({ profile, modules, stats, onOpenCourse, onL
   return (
     <div className="academy-hub academy-brand min-h-screen text-brand-dark">
       <header className="bg-brand-dark text-white border-b-4 border-brand-dark">
-        <div className="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-4">
+        <div className="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between gap-4">
           <div className="flex items-center gap-3">
             <img src={import.meta.env.BASE_URL + 'branding/logo.webp'} alt="Tan Barbudo" className="w-16 h-12 object-contain" />
             <div>
@@ -91,9 +89,9 @@ export default function LearningHub({ profile, modules, stats, onOpenCourse, onL
         </div>
       </header>
 
-      <main className="max-w-6xl mx-auto px-4 py-8 md:py-12">
+      <main className="max-w-7xl mx-auto px-4 py-8 md:py-12">
         <div className="academy-hero mb-8">
-          <div className="academy-hero-copy"><div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-brand-yellow/10 border border-brand-yellow/40 text-[10px] font-bold uppercase tracking-widest">
+          <div className="academy-hero-copy"><div className="academy-kicker inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-brand-yellow/10 border border-brand-yellow/40 text-xs font-bold uppercase tracking-widest">
             <Sparkles className="w-3.5 h-3.5 text-brand-yellow" /> Tu espacio para aprender
           </div>
           <h1 className="font-display text-3xl md:text-5xl font-black mt-4">¿Qué quieres aprender hoy?</h1>
@@ -104,79 +102,63 @@ export default function LearningHub({ profile, modules, stats, onOpenCourse, onL
           <a href={import.meta.env.BASE_URL + 'talleres/'} className="inline-block mt-3 py-2 text-sm underline text-amber-300">Ver catálogo público de talleres</a></div><img className="academy-mascot" src={import.meta.env.BASE_URL + 'branding/tan.webp'} alt="Payaso Tan Barbudo" onError={e => { e.currentTarget.hidden = true; }} />
         </div>
 
-        {profile.role === 'admin' && (
-          <button onClick={onOpenAdmin} className="mb-5 w-full sm:w-auto px-5 py-3 rounded-xl border border-brand-yellow font-bold text-sm text-brand-yellow">Panel de administración</button>
-        )}
-        {resumable && <button onClick={() => onOpenCourse(resumable.id)} className="mb-6 w-full flex items-center justify-between gap-3 rounded-2xl bg-brand-yellow/10 border border-brand-yellow px-5 py-4 text-left">
-          <span><span className="block text-xs text-brand-yellow font-bold">CONTINÚA APRENDIENDO</span><span className="block font-bold mt-1">{resumable.label}</span></span><ArrowRight className="w-5 h-5 shrink-0"/>
-        </button>}
-        <div className="flex flex-wrap gap-2 mb-5" aria-label="Filtrar talleres">
+        {(profile.role === 'admin' || resumable) && <section className="mb-6" aria-label="Accesos rápidos">
+          <h2 className="academy-section-title">Accesos rápidos</h2>
+          <div className={`grid gap-3 ${profile.role === 'admin' && resumable ? 'sm:grid-cols-2' : 'grid-cols-1'}`}>
+            {profile.role === 'admin' && <button type="button" onClick={onOpenAdmin} className="academy-quick-card academy-quick-admin">
+              <span className="academy-quick-icon"><Settings className="w-6 h-6" aria-hidden="true" /></span>
+              <span className="academy-quick-title">Administración</span>
+              <span className="academy-quick-description">Gestiona alumnos y talleres.</span>
+              <span className="academy-quick-action">Ingresar <ArrowRight className="w-5 h-5" aria-hidden="true" /></span>
+            </button>}
+            {resumable && <button type="button" onClick={() => onOpenCourse(resumable.id)} className="academy-quick-card academy-quick-learn">
+              <span className="academy-quick-icon"><BookOpen className="w-6 h-6" aria-hidden="true" /></span>
+              <span className="academy-quick-title">Continúa aprendiendo</span>
+              <span className="academy-quick-description">Retoma tu taller de {resumable.label}.</span>
+              <span className="academy-quick-action">Continuar <ArrowRight className="w-5 h-5" aria-hidden="true" /></span>
+            </button>}
+          </div>
+        </section>}
+        <h2 className="academy-section-title">Explora tus talleres</h2>
+        <div className="academy-filters flex gap-2 mb-5" aria-label="Filtrar talleres">
           {([['all','Todos los talleres'],['mine','Mis talleres']] as const).map(([id,label]) =>
-            <button key={id} aria-pressed={filter === id} onClick={() => setFilter(id)} className={`px-4 py-3 rounded-xl text-sm font-bold border ${filter === id ? 'bg-brand-yellow text-black' : 'bg-white'}`}>{label}</button>
+            <button key={id} type="button" aria-pressed={filter === id} onClick={() => setFilter(id)} className={`flex-1 px-4 py-3 rounded-full text-sm font-bold border ${filter === id ? 'bg-brand-yellow text-black' : 'bg-white'}`}>{label}</button>
           )}
         </div>
         {filter === 'mine' && !globoflexiaAccess && visibleCourses.length === 0 && <p className="py-8 text-gray-500">Aún no tienes talleres disponibles. Solicita acceso al administrador.</p>}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-          {(filter === 'all' || globoflexiaAccess) && <button disabled={!globoflexiaAccess} onClick={() => onOpenCourse('globoflexia')} className="academy-course academy-globoflexia text-left bg-brand-dark text-white border-4 border-brand-dark rounded-3xl p-5 group flex flex-col justify-between">
-            <div>
-              <img className="academy-cover" src={import.meta.env.BASE_URL + 'branding/globoflexia.webp'} alt="Curso online de globoflexia" loading="lazy" onError={e => { e.currentTarget.hidden = true; }} /><div className="w-16 h-16 rounded-2xl bg-brand-yellow flex items-center justify-center text-4xl border-2 border-white/30">🎈</div>
-              <span className="inline-flex mt-5 px-3 py-1 bg-brand-green text-white rounded-full text-[9px] font-bold uppercase tracking-wider">{globoflexiaAccess ? 'Disponible' : 'Sin acceso'}</span>
-              <h2 className="font-display text-3xl font-black mt-3">Globoflexia</h2>
-              <p className="text-sm text-gray-300 mt-2 leading-relaxed">Técnicas, figuras, personajes, eventos y cuatro bonus especiales.</p>
-            </div>
-            <div className="mt-8">
-              <div className="flex justify-between text-[10px] font-bold mb-2"><span>{completedCount} de {availableModules.length} clases</span><span>{progress}%</span></div>
-              <div className="h-2.5 bg-white/10 rounded-full overflow-hidden"><div className="h-full bg-brand-green" style={{ width: `${progress}%` }} /></div>
-              <div className="mt-5 flex items-center justify-between font-display font-bold text-sm uppercase text-brand-yellow">
-                <span>{!globoflexiaAccess ? 'Solicita acceso al administrador' : completedCount > 0 ? 'Continuar aprendiendo' : 'Comenzar curso'}</span>
-                <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
-              </div>
-            </div>
-          </button>}
-
-          {visibleCourses.map((course) => {
-            const Icon = course.icon;
-            const courseModuleIds = course.moduleIds || [];
-            const courseCompletedCount = courseModuleIds.filter((id) => stats.completedLessons.includes(id)).length;
-            const courseCompleted = Boolean(course.plannedLessons && courseCompletedCount === course.plannedLessons);
-            const courseStarted = courseCompletedCount > 0;
+        <div className="academy-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          {[
+            { id: 'globoflexia', title: 'Globoflexia', description: 'Técnicas, figuras, personajes, eventos y cuatro bonus especiales.', available: true, moduleIds: availableModules.map(m => m.id), plannedLessons: availableModules.length },
+            ...additionalCourses,
+          ].filter(course => filter === 'all' || (course.available && hasCourseAccess(profile, course.id))).map(course => {
             const accessible = course.available && hasCourseAccess(profile, course.id);
-            const CourseWrapper = accessible ? 'button' : 'article';
+            const ids = course.moduleIds || [];
+            const planned = course.plannedLessons || 0;
+            const completed = ids.filter(id => stats.completedLessons.includes(id)).length;
+            const percent = planned ? Math.round(completed / planned * 100) : 0;
+            const finished = planned > 0 && completed === planned;
             return (
-              <CourseWrapper
-                key={course.id}
-                {...(accessible ? { onClick: () => onOpenCourse(course.id), type: 'button' as const } : {})}
-                className={`academy-course w-full text-left bg-white border-3 border-brand-dark rounded-3xl p-5 ${accessible ? 'hover:-translate-y-0.5 transition-transform group' : 'opacity-100'}`}
-              >
-                <img className="academy-cover" src={import.meta.env.BASE_URL + 'branding/' + course.id + '.webp'} alt={course.title} loading="lazy" onError={e => { e.currentTarget.hidden = true; }} />
-                <div className="flex items-start gap-4">
-                  <div className={`w-12 h-12 rounded-2xl ${course.background} flex items-center justify-center border border-brand-dark/10 flex-shrink-0`}>
-                    <Icon className={`w-6 h-6 ${course.color}`} />
-                  </div>
-                  <div className="min-w-0 flex-1">
-                    <div className="flex flex-wrap items-center justify-between gap-2">
-                      <h2 className="font-display text-lg font-black">{course.title}</h2>
-                      <span className={`px-2.5 py-1 border rounded-full text-[8px] font-bold uppercase tracking-wider ${accessible ? 'bg-brand-green/10 border-brand-green/30 text-brand-green' : 'bg-gray-100 border-gray-300 text-gray-500'}`}>
-                        {accessible ? (courseCompleted ? 'Completado' : 'Disponible') : course.available ? 'Sin acceso' : 'Próximamente'}
-                      </span>
-                    </div>
-                    <p className="text-xs text-gray-500 mt-2 leading-relaxed">{course.description}</p>
-                  </div>
+              <article key={course.id} className="academy-course academy-unified-card">
+                <img className="academy-cover" src={import.meta.env.BASE_URL + 'branding/' + course.id + '.webp'} alt={course.title} loading="lazy" width="960" height="540" />
+                <div className="academy-card-copy">
+                  <h3>{course.title}</h3>
+                  <span className={`academy-course-status ${accessible ? 'is-available' : ''}`}>
+                    {accessible ? (finished ? 'Completado' : 'Disponible') : course.available ? 'Sin acceso' : 'Próximamente'}
+                  </span>
+                  <p>{course.description}</p>
                 </div>
-                {accessible && course.plannedLessons && (
-                  <div className="mt-4">
-                    <div className="flex justify-between text-[10px] font-bold mb-2"><span>{courseCompletedCount} de {course.plannedLessons} clases previstas</span><span>{Math.round(courseCompletedCount / course.plannedLessons * 100)}%</span></div>
-                    <div className="h-2 bg-gray-100 rounded-full overflow-hidden"><div className="h-full bg-brand-green" style={{width: `${courseCompletedCount / course.plannedLessons * 100}%`}} /></div>
-                    {courseModuleIds.length < course.plannedLessons && <p className="text-[10px] text-gray-500 mt-2">{courseModuleIds.length} clases publicadas. Próximamente más contenido.</p>}
-                  </div>
-                )}
-                {accessible && (
-                  <div className={`mt-4 flex items-center justify-between text-[10px] font-bold uppercase ${course.color}`}>
-                    <span>{courseCompleted ? 'Curso completado' : courseStarted ? 'Continuar aprendiendo' : 'Comenzar curso'}</span>
-                    <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-                  </div>
-              )}
-              </CourseWrapper>
+                <div className="academy-card-progress">
+                  {accessible && planned > 0 ? <>
+                    <div className="academy-card-progress-label"><span>{completed} de {planned} clases{ids.length < planned ? ' previstas' : ''}</span><span>{percent}%</span></div>
+                    <div className="academy-card-track" role="progressbar" aria-label={'Progreso de ' + course.title} aria-valuemin={0} aria-valuemax={100} aria-valuenow={percent}><div style={{width: percent + '%'}} /></div>
+                    <p>{ids.length < planned ? ids.length + ' clases publicadas. Próximamente más contenido.' : 'Avanza a tu ritmo.'}</p>
+                  </> : <p>{course.available ? 'Solicita acceso al administrador.' : 'Este taller aún no está disponible.'}</p>}
+                </div>
+                <button type="button" className="academy-card-action" disabled={!accessible} onClick={() => onOpenCourse(course.id)}>
+                  <span>{accessible ? (finished ? 'Revisar curso' : completed > 0 ? 'Continuar aprendiendo' : 'Comenzar curso') : course.available ? 'Sin acceso' : 'Próximamente'}</span>
+                  {accessible && <ArrowRight className="w-5 h-5 shrink-0" aria-hidden="true" />}
+                </button>
+              </article>
             );
           })}
         </div>
