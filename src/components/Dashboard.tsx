@@ -35,6 +35,9 @@ interface DashboardProps {
   modulesData: LessonModule[];
   documentsList: DocumentAsset[];
   forumComments: ForumComment[];
+  forumLoading: boolean;
+  forumError: string;
+  onTabChange: (tab: 'video' | 'forum' | 'game' | 'users' | 'progress') => void;
   userStats: UserStats;
   onLogout: () => void;
   onToggleLessonComplete: (id: string) => void;
@@ -52,6 +55,9 @@ export default function Dashboard({
   currentUser,
   modulesData,
   forumComments,
+  forumLoading,
+  forumError,
+  onTabChange,
   userStats,
   onLogout,
   onToggleLessonComplete,
@@ -61,7 +67,8 @@ export default function Dashboard({
   adminUsersPanel,
   adminProgressPanel,
 }: DashboardProps) {
-  const [activeTab, setActiveTab] = useState<'video' | 'forum' | 'game' | 'users' | 'progress'>('video');
+  const [activeTab, setLocalTab] = useState<'video' | 'forum' | 'game' | 'users' | 'progress'>('video');
+  const setActiveTab = (tab: typeof activeTab) => { setLocalTab(tab); onTabChange(tab); };
   const [selectedModuleId, setSelectedModuleId] = useState<string>(() => modulesData.find(m => Boolean(m.videoUrl) && !userStats.completedLessons.includes(m.id))?.id || 'intro');
   const [sidebarOpen, setSidebarOpen] = useState(false);
 
@@ -360,7 +367,7 @@ export default function Dashboard({
               }`}
             >
               <MessageCircle className="w-4.5 h-4.5 text-brand-salmon" />
-              <span>Foro y Dudas ({forumComments.length})</span>
+              <span>Foro y Dudas</span>
             </button>
 
             <button
@@ -447,6 +454,8 @@ export default function Dashboard({
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0 }}
                 >
+                  {forumLoading && <p role="status">Cargando conversaciones…</p>}
+                  {forumError && <p role="alert">{forumError}</p>}
                   <React.Suspense fallback={<p role="status">Cargando foro…</p>}><ForumTab
                     comments={forumComments}
                     currentUser={currentUser}
