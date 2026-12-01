@@ -202,3 +202,18 @@ input[type="checkbox"] { accent-color: #d97706; width: 1.15rem; height: 1.15rem;
 .academy-brand .academy-install .text-stone-300 { color:#425572; }
 .academy-brand .academy-course:focus-visible { outline:3px solid #165bba; outline-offset:3px; }
 @media(max-width:639px){ .academy-brand .academy-hero { flex-direction:column-reverse; align-items:stretch; } .academy-brand .academy-mascot { width:100%; height:150px; } }
+
+.academy-brand .bg-white { background:#fff!important; color:#10264a!important; }
+.academy-brand .text-brand-dark { color:#10264a!important; }
+.academy-brand header .text-gray-400 { color:#d4e2fa!important; }
+.academy-brand .bg-gray-100 { background:#e5edf8; }
+.academy-brand .academy-course .bg-brand-green { color:#fff!important; background:#08774e; }
+#login-container.academy-login { background:linear-gradient(150deg,#edf5ff,#fff9e4)!important; color:#10264a; }
+.academy-login .bg-white { background:#fff!important; color:#10264a!important; border-color:#d6e2f5!important; }
+.academy-login .text-brand-dark { color:#10264a!important; }
+#login-container.academy-login .text-gray-400,#login-container.academy-login .text-gray-500,#login-container.academy-login .text-gray-600 { color:#425572!important; }
+.academy-login .text-brand-yellow { color:#925000; }
+.academy-login .sticker-shadow-lg { box-shadow:0 14px 40px #10264a22; }
+.academy-login .academy-install button,#login-container.academy-login a.text-brand-blue { color:#164da2; border-color:#164da2; }
+.academy-login .academy-install .text-stone-300 { color:#425572; }
+.academy-login .bg-\\[\\#FFF4E6\\] { background:#fff3c7!important; color:#10264a!important; }
