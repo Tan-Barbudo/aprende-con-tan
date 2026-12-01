@@ -88,6 +88,7 @@ export default function Login({ onGoogleSignIn, isLoading, error }: LoginProps) 
           </motion.button>
 
           <a href={import.meta.env.BASE_URL + 'talleres/'} className="block text-center mt-4 text-sm font-bold underline text-brand-blue">Conoce todos los talleres</a>
+          <a href="https://wa.me/message/4KJH22ULJCVYH1" target="_blank" rel="noopener noreferrer" className="block text-center mt-3 py-3 px-4 rounded-xl bg-[#146c43] text-white text-sm font-bold">Inscripciones por WhatsApp</a>
           <p className="text-[10px] text-gray-400 text-center mt-4 leading-relaxed">
             Usaremos tu nombre, correo y foto de Google solamente para identificarte dentro de la academia.
           </p>
