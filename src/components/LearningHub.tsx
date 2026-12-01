@@ -58,8 +58,6 @@ const additionalCourses = [
 export default function LearningHub({ profile, modules, stats, onOpenCourse, onLogout, onOpenAdmin }: LearningHubProps) {
   const globoflexiaAccess = hasCourseAccess(profile, 'globoflexia');
   const availableModules = modules.filter((module) => Boolean(module.videoUrl));
-  const completedCount = stats.completedLessons.filter((id) => availableModules.some((module) => module.id === id)).length;
-  const progress = availableModules.length ? Math.round((completedCount / availableModules.length) * 100) : 0;
 
   const [filter, setFilter] = React.useState<'all' | 'mine'>('all');
   const visibleCourses = additionalCourses.filter(course => filter === 'all' || (course.available && hasCourseAccess(profile, course.id)));
@@ -129,66 +127,38 @@ export default function LearningHub({ profile, modules, stats, onOpenCourse, onL
         </div>
         {filter === 'mine' && !globoflexiaAccess && visibleCourses.length === 0 && <p className="py-8 text-gray-500">Aún no tienes talleres disponibles. Solicita acceso al administrador.</p>}
         <div className="academy-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-          {(filter === 'all' || globoflexiaAccess) && <button disabled={!globoflexiaAccess} onClick={() => onOpenCourse('globoflexia')} className="academy-course academy-globoflexia text-left bg-brand-dark text-white border-4 border-brand-dark rounded-3xl p-5 group">
-            <div>
-              <img className="academy-cover" src={import.meta.env.BASE_URL + 'branding/globoflexia.webp'} alt="Curso online de globoflexia" loading="lazy" onError={e => { e.currentTarget.hidden = true; }} />
-              <span className="inline-flex mt-1 px-3 py-1 bg-brand-green text-white rounded-full text-[11px] font-bold uppercase tracking-wider">{globoflexiaAccess ? 'Disponible' : 'Sin acceso'}</span>
-              <h2 className="font-display text-lg font-black mt-3">Globoflexia</h2>
-              <p className="text-sm text-gray-300 mt-2 leading-relaxed">Técnicas, figuras, personajes, eventos y cuatro bonus especiales.</p>
-            </div>
-            <div className="academy-course-bottom mt-4">
-              <div className="flex justify-between text-xs font-bold mb-2"><span>{completedCount} de {availableModules.length} clases</span><span>{progress}%</span></div>
-              <div className="h-2.5 bg-white/10 rounded-full overflow-hidden"><div className="h-full bg-brand-green" style={{ width: `${progress}%` }} /></div>
-              <div className="mt-5 flex items-center justify-between font-display font-bold text-sm uppercase text-brand-yellow">
-                <span>{!globoflexiaAccess ? 'Solicita acceso al administrador' : completedCount > 0 ? 'Continuar aprendiendo' : 'Comenzar curso'}</span>
-                <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
-              </div>
-            </div>
-          </button>}
-
-          {visibleCourses.map((course) => {
-            const Icon = course.icon;
-            const courseModuleIds = course.moduleIds || [];
-            const courseCompletedCount = courseModuleIds.filter((id) => stats.completedLessons.includes(id)).length;
-            const courseCompleted = Boolean(course.plannedLessons && courseCompletedCount === course.plannedLessons);
-            const courseStarted = courseCompletedCount > 0;
+          {[
+            { id: 'globoflexia', title: 'Globoflexia', description: 'Técnicas, figuras, personajes, eventos y cuatro bonus especiales.', available: true, moduleIds: availableModules.map(m => m.id), plannedLessons: availableModules.length },
+            ...additionalCourses,
+          ].filter(course => filter === 'all' || (course.available && hasCourseAccess(profile, course.id))).map(course => {
             const accessible = course.available && hasCourseAccess(profile, course.id);
-            const CourseWrapper = accessible ? 'button' : 'article';
+            const ids = course.moduleIds || [];
+            const planned = course.plannedLessons || 0;
+            const completed = ids.filter(id => stats.completedLessons.includes(id)).length;
+            const percent = planned ? Math.round(completed / planned * 100) : 0;
+            const finished = planned > 0 && completed === planned;
             return (
-              <CourseWrapper
-                key={course.id}
-                {...(accessible ? { onClick: () => onOpenCourse(course.id), type: 'button' as const } : {})}
-                className={`academy-course w-full text-left bg-white border-3 border-brand-dark rounded-3xl p-5 ${accessible ? 'hover:-translate-y-0.5 transition-transform group' : 'opacity-100'}`}
-              >
-                <img className="academy-cover" src={import.meta.env.BASE_URL + 'branding/' + course.id + '.webp'} alt={course.title} loading="lazy" onError={e => { e.currentTarget.hidden = true; }} />
-                <div className="flex items-start gap-3">
-                  <div className={`w-10 h-10 rounded-xl ${course.background} flex items-center justify-center border border-brand-dark/10 flex-shrink-0`}>
-                    <Icon className={`w-6 h-6 ${course.color}`} />
-                  </div>
-                  <div className="min-w-0 flex-1">
-                    <div className="flex flex-wrap items-center justify-between gap-2">
-                      <h2 className="font-display text-lg font-black">{course.title}</h2>
-                      <span className={`px-2.5 py-1 border rounded-full text-[11px] font-bold uppercase tracking-wider ${accessible ? 'bg-brand-green/10 border-brand-green/30 text-brand-green' : 'bg-gray-100 border-gray-300 text-gray-500'}`}>
-                        {accessible ? (courseCompleted ? 'Completado' : 'Disponible') : course.available ? 'Sin acceso' : 'Próximamente'}
-                      </span>
-                    </div>
-                    <p className="text-sm text-gray-500 mt-2 leading-relaxed">{course.description}</p>
-                  </div>
+              <article key={course.id} className="academy-course academy-unified-card">
+                <img className="academy-cover" src={import.meta.env.BASE_URL + 'branding/' + course.id + '.webp'} alt={course.title} loading="lazy" width="960" height="540" />
+                <div className="academy-card-copy">
+                  <h3>{course.title}</h3>
+                  <span className={`academy-course-status ${accessible ? 'is-available' : ''}`}>
+                    {accessible ? (finished ? 'Completado' : 'Disponible') : course.available ? 'Sin acceso' : 'Próximamente'}
+                  </span>
+                  <p>{course.description}</p>
                 </div>
-                {accessible && course.plannedLessons && (
-                  <div className="academy-course-bottom mt-4">
-                    <div className="flex justify-between text-xs font-bold mb-2"><span>{courseCompletedCount} de {course.plannedLessons} clases previstas</span><span>{Math.round(courseCompletedCount / course.plannedLessons * 100)}%</span></div>
-                    <div className="h-2 bg-gray-100 rounded-full overflow-hidden"><div className="h-full bg-brand-green" style={{width: `${courseCompletedCount / course.plannedLessons * 100}%`}} /></div>
-                    {courseModuleIds.length < course.plannedLessons && <p className="text-xs text-gray-500 mt-2">{courseModuleIds.length} clases publicadas. Próximamente más contenido.</p>}
-                  </div>
-                )}
-                {accessible && (
-                  <div className={`mt-4 flex items-center justify-between text-sm font-bold uppercase ${course.color}`}>
-                    <span>{courseCompleted ? 'Curso completado' : courseStarted ? 'Continuar aprendiendo' : 'Comenzar curso'}</span>
-                    <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-                  </div>
-              )}
-              </CourseWrapper>
+                <div className="academy-card-progress">
+                  {accessible && planned > 0 ? <>
+                    <div className="academy-card-progress-label"><span>{completed} de {planned} clases{ids.length < planned ? ' previstas' : ''}</span><span>{percent}%</span></div>
+                    <div className="academy-card-track" role="progressbar" aria-label={'Progreso de ' + course.title} aria-valuemin={0} aria-valuemax={100} aria-valuenow={percent}><div style={{width: percent + '%'}} /></div>
+                    <p>{ids.length < planned ? ids.length + ' clases publicadas. Próximamente más contenido.' : 'Avanza a tu ritmo.'}</p>
+                  </> : <p>{course.available ? 'Solicita acceso al administrador.' : 'Este taller aún no está disponible.'}</p>}
+                </div>
+                <button type="button" className="academy-card-action" disabled={!accessible} onClick={() => onOpenCourse(course.id)}>
+                  <span>{accessible ? (finished ? 'Revisar curso' : completed > 0 ? 'Continuar aprendiendo' : 'Comenzar curso') : course.available ? 'Sin acceso' : 'Próximamente'}</span>
+                  {accessible && <ArrowRight className="w-5 h-5 shrink-0" aria-hidden="true" />}
+                </button>
+              </article>
             );
           })}
         </div>
