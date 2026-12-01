@@ -34,7 +34,7 @@ export enum OperationType {
 // Never log raw errors, account details or document paths in the browser.
 export function safeErrorCode(error: unknown): string {
   const code = typeof error === 'object' && error !== null && 'code' in error ? error.code : null;
-  return typeof code === 'string' && /^(?:(?:auth|firestore)\/)?(?:permission-denied|unavailable|unauthenticated|not-found|failed-precondition|aborted|cancelled|deadline-exceeded|resource-exhausted|internal|unknown|network-request-failed|popup-closed-by-user|popup-blocked|invalid-argument)$/.test(code) ? code : 'unknown';
+  return typeof code === 'string' && /^(?:(?:auth|firestore)\/)?(?:permission-denied|unavailable|unauthenticated|not-found|failed-precondition|aborted|cancelled|deadline-exceeded|resource-exhausted|internal|unknown|network-request-failed|popup-closed-by-user|popup-blocked|unauthorized-domain|cancelled-popup-request|invalid-argument)$/.test(code) ? code : 'unknown';
 }
 export function handleFirestoreError(error: unknown, operationType: OperationType, _path: string | null) {
   console.error('Firestore Error:', operationType, safeErrorCode(error));
