@@ -21,10 +21,10 @@ import {
   updateDoc,
 } from 'firebase/firestore';
 import AccessStatus from './components/AccessStatus';
-import AdminUsersPanel from './components/AdminUsersPanel';
-import AdminProgressPanel from './components/AdminProgressPanel';
-import Dashboard from './components/Dashboard';
-import IntroCourse from './components/IntroCourse';
+const AdminUsersPanel = React.lazy(() => import('./components/AdminUsersPanel'));
+const AdminProgressPanel = React.lazy(() => import('./components/AdminProgressPanel'));
+const Dashboard = React.lazy(() => import('./components/Dashboard'));
+const IntroCourse = React.lazy(() => import('./components/IntroCourse'));
 import Login from './components/Login';
 import LearningHub from './components/LearningHub';
 import { MODULES_DATA } from './data/courseData';
