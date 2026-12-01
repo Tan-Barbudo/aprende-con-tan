@@ -54,12 +54,12 @@ body {
   background-color: #121212 !important;
 }
 
-.bg-[#FFF4E6] {
+.bg-\[\#FFF4E6\] {
   background-color: #292524 !important;
   color: #F5F5F4 !important;
 }
 
-.bg-[#FFFDF9] {
+.bg-\[\#FFFDF9\] {
   background-color: #121212 !important;
 }
 
@@ -175,3 +175,9 @@ input[type="checkbox"] { accent-color: #d97706; width: 1.15rem; height: 1.15rem;
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
 }
+
+/* Improve legibility without changing the academy identity. */
+#login-container .text-gray-400, #login-container .text-gray-500, #login-container .text-gray-600 { color: #b5b0aa !important; }
+#login-container a, .academy-install button { min-height: 44px; }
+#login-container a { display: flex; align-items: center; justify-content: center; }
+#login-container a.text-brand-blue { color: #93c5fd; }
