@@ -36,14 +36,14 @@ export default function Login({ onGoogleSignIn, isLoading, error }: LoginProps) 
         >
           <div className="text-center mb-7">
             <img
-              src="/New-Curso-Globoflexia-Junio/logo.jpg"
+              src={import.meta.env.BASE_URL + 'logo.jpg'}
               alt="Tan Barbudo"
               className="h-28 mx-auto object-contain drop-shadow-md"
             />
 
             <div className="flex justify-center items-center gap-3 bg-brand-yellow/10 border border-brand-yellow/30 rounded-2xl p-2.5 mt-4 max-w-sm mx-auto">
               <img
-                src="/New-Curso-Globoflexia-Junio/tan-con-globos.png"
+                src={import.meta.env.BASE_URL + 'tan-con-globos.png'}
                 alt="Tan Barbudo con globos"
                 className="w-16 h-16 object-contain rounded-xl border border-brand-dark/10"
               />
