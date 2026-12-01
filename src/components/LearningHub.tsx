@@ -102,6 +102,7 @@ export default function LearningHub({ profile, modules, stats, onOpenCourse, onL
           </p>
           <InstallApp />
           <a href={import.meta.env.BASE_URL + 'talleres/'} className="inline-block mt-3 py-2 text-sm underline text-amber-300">Ver catálogo público de talleres</a>
+          <a href={import.meta.env.BASE_URL + 'privacidad/'} className="block py-2 text-sm underline text-amber-300">Privacidad y solicitudes de cuenta</a>
         </div>
 
         {profile.role === 'admin' && (
