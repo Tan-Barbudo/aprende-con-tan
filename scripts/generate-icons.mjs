@@ -13,3 +13,5 @@ writeFileSync('public/sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<ur
 
 // Preserve the original artwork; generate a smaller display derivative at build time.
 execFileSync('convert', ['public/tan-con-globos.png', '-auto-orient', '-resize', '640x640>', '-quality', '85', 'public/tan-con-globos-optimized.webp'], { stdio: 'inherit' });
+
+await import('./generate-catalog.mjs');

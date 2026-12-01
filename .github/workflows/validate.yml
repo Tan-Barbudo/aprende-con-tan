@@ -19,6 +19,14 @@ jobs:
       - run: sudo apt-get update && sudo apt-get install -y imagemagick
       - run: node scripts/generate-icons.mjs
       - run: npm run build
+      - name: Validar catálogo público
+        run: |
+          for course in globoflexia malabarismo evangelismo-creativo clown trucos; do
+            test -s "dist/talleres/$course/index.html"
+            grep -F "talleres/$course/" dist/sitemap.xml
+          done
+          test -s dist/talleres/index.html
+          grep -F 'talleres/' dist/index.html
       - name: Verificar imagen optimizada y división del código
         run: |
           test -s dist/tan-con-globos-optimized.webp
