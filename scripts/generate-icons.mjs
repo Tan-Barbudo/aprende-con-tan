@@ -8,5 +8,5 @@ for (const size of [192, 512]) {
 
 // Generate the sitemap for the repository actually being deployed.
 import { writeFileSync } from 'node:fs';
-const repository = process.env.GITHUB_REPOSITORY?.split('/')[1] || 'New-Curso-Globoflexia-Junio';
+const repository = process.env.ACADEMY_REPOSITORY || process.env.GITHUB_REPOSITORY?.split('/')[1] || 'New-Curso-Globoflexia-Junio';
 writeFileSync('public/sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://tan-barbudo.github.io/' + repository + '/</loc></url></urlset>\n'.replaceAll('\n','\n'));
