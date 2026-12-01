@@ -5,7 +5,7 @@ import {defineConfig} from 'vite';
 
 export default defineConfig(() => {
   return {
-  base: '/New-Curso-Globoflexia-Junio/',
+  base: `/${process.env.ACADEMY_REPOSITORY || process.env.GITHUB_REPOSITORY?.split('/')[1] || 'New-Curso-Globoflexia-Junio'}/`,
   plugins: [react(), tailwindcss()],
     resolve: {
       alias: {

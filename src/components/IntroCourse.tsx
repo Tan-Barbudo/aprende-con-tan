@@ -63,7 +63,7 @@ export default function IntroCourse({ title, subtitle, modules, accent, emoji = 
             <ArrowLeft className="w-4 h-4" /> Todos los cursos
           </button>
           <div className="flex items-center gap-2">
-            <img src="/New-Curso-Globoflexia-Junio/logo.jpg" alt="Tan Barbudo" className="w-10 h-10 rounded-full bg-white object-contain border-2 border-white" />
+            <img src={import.meta.env.BASE_URL + 'logo.jpg'} alt="Tan Barbudo" className="w-10 h-10 rounded-full bg-white object-contain border-2 border-white" />
             <span className="font-display font-bold hidden sm:inline">Aprende con Tan</span>
           </div>
         </div>

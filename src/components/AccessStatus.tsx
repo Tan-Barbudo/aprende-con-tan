@@ -39,7 +39,7 @@ export default function AccessStatus({ profile, onLogout }: AccessStatusProps) {
     <div className="min-h-screen bg-[#FFFBF5] flex items-center justify-center p-4">
       <div className="w-full max-w-lg bg-white border-4 border-brand-dark rounded-3xl p-7 md:p-9 sticker-shadow-lg text-center">
         <img
-          src="/New-Curso-Globoflexia-Junio/logo.jpg"
+          src={import.meta.env.BASE_URL + 'logo.jpg'}
           alt="Tan Barbudo"
           className="h-24 mx-auto object-contain mb-6"
         />
