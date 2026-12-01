@@ -43,7 +43,7 @@ export default function Login({ onGoogleSignIn, isLoading, error }: LoginProps) 
 
             <div className="flex justify-center items-center gap-3 bg-brand-yellow/10 border border-brand-yellow/30 rounded-2xl p-2.5 mt-4 max-w-sm mx-auto">
               <img
-                src={import.meta.env.BASE_URL + 'tan-con-globos.png'}
+                src={import.meta.env.BASE_URL + 'tan-con-globos-optimized.webp'}
                 alt="Tan Barbudo con globos"
                 className="w-16 h-16 object-contain rounded-xl border border-brand-dark/10"
               />
