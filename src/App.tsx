@@ -69,6 +69,9 @@ export default function App() {
   const [authError, setAuthError] = useState('');
   const [selectedCourseId, setSelectedCourseId] = useState<string | null>(null);
   const [modules, setModules] = useState<LessonModule[]>(MODULES_DATA);
+  const [dashboardTab, setDashboardTab] = useState<'video' | 'forum' | 'game' | 'users' | 'progress'>('video');
+  const [forumLoading, setForumLoading] = useState(false);
+  const [forumError, setForumError] = useState('');
   const [comments, setComments] = useState<ForumComment[]>([]);
   const [academyUsers, setAcademyUsers] = useState<AcademyUser[]>([]);
   const [academyProgress, setAcademyProgress] = useState<AdminStudentProgress[]>([]);
@@ -165,16 +168,27 @@ export default function App() {
     };
   }, []);
 
+  const forumActive = selectedCourseId === 'globoflexia' && dashboardTab === 'forum' && Boolean(profile && hasCourseAccess(profile, 'globoflexia'));
+  const adminActive = selectedCourseId === 'admin' || (selectedCourseId === 'globoflexia' && (dashboardTab === 'users' || dashboardTab === 'progress'));
+  const progressPanelActive = selectedCourseId === 'admin' || (selectedCourseId === 'globoflexia' && dashboardTab === 'progress');
   useEffect(() => {
-    if (!authUser || profile?.status !== 'approved' || !db) {
+    if (!forumActive || !authUser || profile?.status !== 'approved' || !db) {
       setComments([]);
+      setForumLoading(false);
+      setForumError('');
       return;
     }
 
+    setForumLoading(true);
+    setForumError('');
+    let active = true;
+    let revision = 0;
     const forumQuery = query(collection(db, 'forum'), orderBy('createdAt', 'desc'));
     const unsubscribe = onSnapshot(
       forumQuery,
       async (snapshot) => {
+        const currentRevision = ++revision;
+        try {
         const nextComments = await Promise.all(
           snapshot.docs.map(async (commentSnapshot) => {
             const data = commentSnapshot.data();
@@ -211,19 +225,23 @@ export default function App() {
           }),
         );
 
-        setComments(nextComments);
+        if (active && currentRevision === revision) { setComments(nextComments); setForumLoading(false); setForumError(''); }
+        } catch (error) {
+          if (active && currentRevision === revision) { setForumLoading(false); setForumError('No se pudieron cargar las respuestas. Vuelve a abrir el foro para reintentar.'); }
+          console.error('No se pudieron cargar las respuestas:', safeErrorCode(error));
+        }
       },
       (error) => {
         console.error('No se pudo cargar el foro:', safeErrorCode(error));
-        setComments([]);
+        if (active) { ++revision; setComments([]); setForumLoading(false); setForumError('No se pudo cargar el foro. Vuelve a abrirlo para reintentar.'); }
       },
     );
 
-    return unsubscribe;
-  }, [authUser, profile?.status]);
+    return () => { active = false; unsubscribe(); };
+  }, [authUser, profile?.status, forumActive]);
 
   useEffect(() => {
-    if (!authUser || profile?.status !== 'approved' || profile.role !== 'admin' || !db) {
+    if (!adminActive || !authUser || profile?.status !== 'approved' || profile.role !== 'admin' || !db) {
       setAcademyUsers([]);
       setUsersLoading(false);
       return;
@@ -262,10 +280,10 @@ export default function App() {
     );
 
     return unsubscribe;
-  }, [authUser, profile?.role, profile?.status]);
+  }, [authUser, profile?.role, profile?.status, adminActive]);
 
   useEffect(() => {
-    if (!authUser || profile?.status !== 'approved' || profile.role !== 'admin' || !db) {
+    if (!progressPanelActive || !authUser || profile?.status !== 'approved' || profile.role !== 'admin' || !db) {
       setAcademyProgress([]);
       setProgressLoading(false);
       return;
@@ -298,7 +316,7 @@ export default function App() {
     );
 
     return unsubscribe;
-  }, [authUser, profile?.role, profile?.status]);
+  }, [authUser, profile?.role, profile?.status, progressPanelActive]);
 
   useEffect(() => {
     if (!authUser || profile?.status !== 'approved' || !db) return;
@@ -598,7 +616,7 @@ export default function App() {
         profile={profile}
         modules={modules}
         stats={stats}
-        onOpenCourse={setSelectedCourseId}
+        onOpenCourse={(id) => { setDashboardTab('video'); setSelectedCourseId(id); }}
         onOpenAdmin={() => setSelectedCourseId('admin')}
         onLogout={handleLogout}
       />
@@ -654,6 +672,9 @@ export default function App() {
         modulesData={modules}
         documentsList={allDocuments}
         forumComments={comments}
+        forumLoading={forumLoading}
+        forumError={forumError}
+        onTabChange={setDashboardTab}
         userStats={stats}
         onLogout={handleLogout}
         onToggleLessonComplete={handleToggleComplete}
