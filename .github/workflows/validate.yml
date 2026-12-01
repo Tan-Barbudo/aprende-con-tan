@@ -20,6 +20,17 @@ jobs:
       - run: node scripts/generate-icons.mjs
       - run: npm run build
       - run: test -s dist/icon-192.png && test -s dist/icon-512.png && test -s dist/manifest.webmanifest && test -s dist/sw.js
+      - name: Verificar compilación con el futuro nombre
+        env:
+          GITHUB_REPOSITORY: Tan-Barbudo/aprende-con-tan
+        run: |
+          node scripts/generate-icons.mjs
+          npm run build
+          grep -F 'https://tan-barbudo.github.io/aprende-con-tan/' dist/index.html
+          grep -F '/aprende-con-tan/assets/' dist/index.html
+          grep -F 'https://tan-barbudo.github.io/aprende-con-tan/' dist/sitemap.xml
+          if grep -F 'New-Curso-Globoflexia-Junio/' dist/index.html; then exit 1; fi
+          test -s dist/icon-192.png && test -s dist/icon-512.png && test -s dist/sw.js
   firestore:
     runs-on: ubuntu-latest
     steps:
