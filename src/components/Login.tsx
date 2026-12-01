@@ -87,6 +87,7 @@ export default function Login({ onGoogleSignIn, isLoading, error }: LoginProps) 
             {!isLoading && <ArrowRight className="w-5 h-5" />}
           </motion.button>
 
+          <a href={import.meta.env.BASE_URL + 'talleres/'} className="block text-center mt-4 text-sm font-bold underline text-brand-blue">Conoce todos los talleres</a>
           <p className="text-[10px] text-gray-400 text-center mt-4 leading-relaxed">
             Usaremos tu nombre, correo y foto de Google solamente para identificarte dentro de la academia.
           </p>
