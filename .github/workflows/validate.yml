@@ -22,7 +22,7 @@ jobs:
       - run: test -s dist/icon-192.png && test -s dist/icon-512.png && test -s dist/manifest.webmanifest && test -s dist/sw.js
       - name: Verificar compilación con el futuro nombre
         env:
-          GITHUB_REPOSITORY: Tan-Barbudo/aprende-con-tan
+          ACADEMY_REPOSITORY: aprende-con-tan
         run: |
           node scripts/generate-icons.mjs
           npm run build
