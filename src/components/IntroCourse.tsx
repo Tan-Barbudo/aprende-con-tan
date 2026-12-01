@@ -148,7 +148,7 @@ export default function IntroCourse({ title, subtitle, modules, accent, emoji = 
                 <span className={`px-3 py-1.5 rounded-full border text-[9px] font-bold uppercase tracking-wider ${activeCompleted ? 'bg-brand-green/10 text-brand-green border-brand-green/30' : 'bg-gray-100 text-gray-500 border-gray-200'}`}>{activeCompleted ? 'Completado' : 'Disponible'}</span>
               </div>
               <div className="aspect-video bg-black rounded-2xl overflow-hidden border-2 border-brand-dark">
-                <iframe className="w-full h-full" src={`https://www.youtube.com/embed/${activeModule.videoId}`} title={`${activeModule.title} — ${title}`} allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowFullScreen />
+                <iframe referrerPolicy="strict-origin-when-cross-origin" className="w-full h-full" src={`https://www.youtube.com/embed/${activeModule.videoId}`} title={`${activeModule.title} — ${title}`} allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowFullScreen />
               </div>
               {activeModule.description && <p className="mt-5 text-sm text-gray-600 leading-relaxed">{activeModule.description}</p>}
               {activeModule.learnPoints && activeModule.learnPoints.length > 0 && (

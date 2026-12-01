@@ -194,8 +194,8 @@ export default function ForumTab({ comments, currentUser, onAddComment, onAddRep
               <div className="flex items-center justify-between gap-2 border-b border-gray-100 pb-3 mb-4">
                 <div className="flex items-center gap-3">
                   <img
-                    src={comment.authorAvatar}
-                    alt={comment.authorName}
+                    src={import.meta.env.BASE_URL + 'logo.jpg'}
+                    alt=""
                     referrerPolicy="no-referrer"
                     className="w-10 h-10 rounded-full border-2 border-brand-dark bg-brand-beige"
                   />
@@ -261,8 +261,8 @@ export default function ForumTab({ comments, currentUser, onAddComment, onAddRep
                     <div key={reply.id} className="text-xs">
                       <div className="flex items-center gap-1.5 mb-1 bg-white inline-flex px-1.5 py-0.5 rounded border border-gray-200">
                         <img
-                          src={reply.authorAvatar}
-                          alt={reply.authorName}
+                          src={import.meta.env.BASE_URL + 'logo.jpg'}
+                          alt=""
                           referrerPolicy="no-referrer"
                           className="w-5 h-5 rounded-full border border-brand-dark bg-brand-beige"
                         />
