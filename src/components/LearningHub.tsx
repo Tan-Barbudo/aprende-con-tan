@@ -35,7 +35,7 @@ const additionalCourses = [
   {
     id: 'clown',
     title: 'Descubre tu clown',
-    description: 'Un recorrido de 21 días para encontrar tu personaje y expresión.',
+    description: 'Un recorrido de 28 días para encontrar tu personaje y expresión.',
     icon: Drama,
     color: 'text-brand-red',
     background: 'bg-brand-red/10',
