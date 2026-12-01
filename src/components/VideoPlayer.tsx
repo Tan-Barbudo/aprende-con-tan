@@ -19,7 +19,7 @@ export default function VideoPlayer({ module, isCompleted, courseCompleted, onTo
       {/* Dynamic Main Video Screen Block */}
       <div className="bg-brand-dark border-4 border-brand-dark rounded-3xl overflow-hidden sticker-shadow-lg relative aspect-video" id="interactive-player-viewport">
         {module.videoUrl ? (
-          <iframe
+          <iframe referrerPolicy="strict-origin-when-cross-origin"
             src={module.videoUrl}
             title={module.title}
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
