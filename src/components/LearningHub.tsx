@@ -69,7 +69,7 @@ export default function LearningHub({ profile, modules, stats, onOpenCourse, onL
   ].find(c => hasCourseAccess(profile, c.id) && c.ids.some(id => stats.completedLessons.includes(id)) && c.ids.some(id => !stats.completedLessons.includes(id)));
 
   return (
-    <div className="academy-hub min-h-screen text-brand-dark">
+    <div className="academy-hub academy-brand min-h-screen text-brand-dark">
       <header className="bg-brand-dark text-white border-b-4 border-brand-dark">
         <div className="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-4">
           <div className="flex items-center gap-3">
@@ -92,8 +92,8 @@ export default function LearningHub({ profile, modules, stats, onOpenCourse, onL
       </header>
 
       <main className="max-w-6xl mx-auto px-4 py-8 md:py-12">
-        <div className="max-w-2xl mb-8">
-          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-brand-yellow/10 border border-brand-yellow/40 text-[10px] font-bold uppercase tracking-widest">
+        <div className="academy-hero mb-8">
+          <div className="academy-hero-copy"><div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-brand-yellow/10 border border-brand-yellow/40 text-[10px] font-bold uppercase tracking-widest">
             <Sparkles className="w-3.5 h-3.5 text-brand-yellow" /> Tu espacio para aprender
           </div>
           <h1 className="font-display text-3xl md:text-5xl font-black mt-4">¿Qué quieres aprender hoy?</h1>
@@ -101,7 +101,7 @@ export default function LearningHub({ profile, modules, stats, onOpenCourse, onL
             Elige una ruta y avanza a tu ritmo. Tus progresos quedarán guardados para continuar cuando quieras.
           </p>
           <InstallApp />
-          <a href={import.meta.env.BASE_URL + 'talleres/'} className="inline-block mt-3 py-2 text-sm underline text-amber-300">Ver catálogo público de talleres</a>
+          <a href={import.meta.env.BASE_URL + 'talleres/'} className="inline-block mt-3 py-2 text-sm underline text-amber-300">Ver catálogo público de talleres</a></div><img className="academy-mascot" src={import.meta.env.BASE_URL + 'branding/tan.webp'} alt="Payaso Tan Barbudo" onError={e => { e.currentTarget.hidden = true; }} />
         </div>
 
         {profile.role === 'admin' && (
@@ -116,10 +116,10 @@ export default function LearningHub({ profile, modules, stats, onOpenCourse, onL
           )}
         </div>
         {filter === 'mine' && !globoflexiaAccess && visibleCourses.length === 0 && <p className="py-8 text-gray-500">Aún no tienes talleres disponibles. Solicita acceso al administrador.</p>}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-          {(filter === 'all' || globoflexiaAccess) && <button disabled={!globoflexiaAccess} onClick={() => onOpenCourse('globoflexia')} className="text-left bg-brand-dark text-white border-4 border-brand-dark rounded-3xl p-6 sticker-shadow-lg group md:row-span-2 flex flex-col justify-between min-h-[330px]">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          {(filter === 'all' || globoflexiaAccess) && <button disabled={!globoflexiaAccess} onClick={() => onOpenCourse('globoflexia')} className="academy-course academy-globoflexia text-left bg-brand-dark text-white border-4 border-brand-dark rounded-3xl p-5 group flex flex-col justify-between">
             <div>
-              <div className="w-16 h-16 rounded-2xl bg-brand-yellow flex items-center justify-center text-4xl border-2 border-white/30">🎈</div>
+              <img className="academy-cover" src={import.meta.env.BASE_URL + 'branding/globoflexia.webp'} alt="Curso online de globoflexia" loading="lazy" onError={e => { e.currentTarget.hidden = true; }} /><div className="w-16 h-16 rounded-2xl bg-brand-yellow flex items-center justify-center text-4xl border-2 border-white/30">🎈</div>
               <span className="inline-flex mt-5 px-3 py-1 bg-brand-green text-white rounded-full text-[9px] font-bold uppercase tracking-wider">{globoflexiaAccess ? 'Disponible' : 'Sin acceso'}</span>
               <h2 className="font-display text-3xl font-black mt-3">Globoflexia</h2>
               <p className="text-sm text-gray-300 mt-2 leading-relaxed">Técnicas, figuras, personajes, eventos y cuatro bonus especiales.</p>
@@ -146,8 +146,9 @@ export default function LearningHub({ profile, modules, stats, onOpenCourse, onL
               <CourseWrapper
                 key={course.id}
                 {...(accessible ? { onClick: () => onOpenCourse(course.id), type: 'button' as const } : {})}
-                className={`w-full text-left bg-white border-3 border-brand-dark rounded-3xl p-5 sticker-shadow-sm ${accessible ? 'hover:-translate-y-0.5 transition-transform group' : 'opacity-70'}`}
+                className={`academy-course w-full text-left bg-white border-3 border-brand-dark rounded-3xl p-5 ${accessible ? 'hover:-translate-y-0.5 transition-transform group' : 'opacity-70'}`}
               >
+                <img className="academy-cover" src={import.meta.env.BASE_URL + 'branding/' + course.id + '.webp'} alt={course.title} loading="lazy" onError={e => { e.currentTarget.hidden = true; }} />
                 <div className="flex items-start gap-4">
                   <div className={`w-12 h-12 rounded-2xl ${course.background} flex items-center justify-center border border-brand-dark/10 flex-shrink-0`}>
                     <Icon className={`w-6 h-6 ${course.color}`} />
