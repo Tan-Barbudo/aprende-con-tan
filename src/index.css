@@ -250,3 +250,20 @@ input[type="checkbox"] { accent-color: #d97706; width: 1.15rem; height: 1.15rem;
 .academy-brand .academy-quick-action {display:flex;align-items:center;justify-content:space-between;width:100%;margin-top:auto;padding-top:8px;font-size:.875rem;font-weight:700;color:#164da2}
 .academy-brand .academy-quick-learn .academy-quick-icon {background:#e5f6ed;color:#08774e}
 .academy-brand .academy-quick-learn .academy-quick-action {color:#08774e}
+
+/* Identical course card typography and layout. */
+.academy-brand .academy-unified-card {padding:16px;gap:0;display:flex;flex-direction:column;min-width:0}
+.academy-brand .academy-unified-card .academy-cover {display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;margin:0 0 16px;border-radius:12px}
+.academy-brand .academy-card-copy {display:flex;flex-direction:column;align-items:flex-start;gap:8px;min-width:0;flex:1}
+.academy-brand .academy-card-copy h3 {font-family:var(--font-sans)!important;font-size:1.125rem;font-weight:750;line-height:1.35;letter-spacing:0;text-transform:none;color:#10264a;margin:0}
+.academy-brand .academy-card-copy p {font-size:.875rem;line-height:1.55;color:#425572;margin:0}
+.academy-brand .academy-course-status {font-size:.6875rem;line-height:1.4;font-weight:700;color:#425572;background:#edf2f8;border-radius:999px;padding:4px 10px}
+.academy-brand .academy-course-status.is-available {color:#075b3d;background:#e0f5e9}
+.academy-brand .academy-card-progress {min-height:96px;padding-top:16px;display:flex;flex-direction:column;gap:7px}
+.academy-brand .academy-card-progress-label {display:flex;justify-content:space-between;gap:8px;font-size:.75rem;font-weight:700;color:#10264a}
+.academy-brand .academy-card-progress p {font-size:.75rem;color:#425572;line-height:1.5;margin:0}
+.academy-brand .academy-card-track {height:8px;background:#e1e9f5;border-radius:999px;overflow:hidden}
+.academy-brand .academy-card-track > div {height:100%;background:#08774e;border-radius:999px}
+.academy-brand .academy-card-action {display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:46px;width:100%;padding:10px 12px;border-radius:10px;background:#164da2;color:white;font-size:.875rem;font-weight:700;margin-top:12px;text-align:left}
+.academy-brand .academy-card-action:disabled {background:#edf2f8;color:#526580;cursor:default}
+.academy-brand .academy-card-action:not(:disabled):hover {background:#103d83}
