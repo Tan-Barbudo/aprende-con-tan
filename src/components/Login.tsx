@@ -92,9 +92,10 @@ export default function Login({ onGoogleSignIn, isLoading, error }: LoginProps) 
           <a href="https://wa.me/message/4KJH22ULJCVYH1" target="_blank" rel="noopener noreferrer" className="block text-center mt-3 py-3 px-4 rounded-xl bg-[#146c43] text-white text-sm font-bold">Inscripciones por WhatsApp</a>
           <InstallApp />
           <p className="text-xs text-gray-400 text-center mt-4 leading-relaxed">
-            Usaremos tu nombre, correo y foto de Google solamente para identificarte dentro de la academia.
+            Usamos datos de tu cuenta de Google para gestionar tu acceso y aprendizaje. Consulta cómo tratamos tus datos.
           </p>
 
+          <a href={import.meta.env.BASE_URL + 'privacidad/'} className="block text-center text-sm underline text-amber-300">Privacidad y datos personales</a>
           <div className="mt-6 pt-4 border-t border-dashed border-gray-200 flex justify-around text-center text-[10px] font-bold text-gray-400 uppercase tracking-widest">
             <span className="flex items-center gap-1"><Compass className="w-3 h-3 text-brand-green" /> Propósito</span>
             <span className="flex items-center gap-1"><Heart className="w-3 h-3 text-brand-red" /> Amor</span>
