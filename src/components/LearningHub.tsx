@@ -1,3 +1,4 @@
+import InstallApp from './InstallApp';
 import React from 'react';
 import { ArrowRight, CircleDot, Dices, Drama, HeartHandshake, LogOut, Sparkles } from 'lucide-react';
 import { AcademyUser, LessonModule, UserStats, hasCourseAccess } from '../types';
@@ -99,6 +100,8 @@ export default function LearningHub({ profile, modules, stats, onOpenCourse, onL
           <p className="text-sm md:text-base text-gray-600 mt-3 leading-relaxed">
             Elige una ruta y avanza a tu ritmo. Tus progresos quedarán guardados para continuar cuando quieras.
           </p>
+          <InstallApp />
+          <a href={import.meta.env.BASE_URL + 'talleres/'} className="inline-block mt-3 py-2 text-sm underline text-amber-300">Ver catálogo público de talleres</a>
         </div>
 
         {profile.role === 'admin' && (
@@ -109,7 +112,7 @@ export default function LearningHub({ profile, modules, stats, onOpenCourse, onL
         </button>}
         <div className="flex flex-wrap gap-2 mb-5" aria-label="Filtrar talleres">
           {([['all','Todos los talleres'],['mine','Mis talleres']] as const).map(([id,label]) =>
-            <button key={id} aria-pressed={filter === id} onClick={() => setFilter(id)} className={`px-4 py-3 rounded-xl text-sm font-bold border ${filter === id ? 'bg-brand-yellow text-white' : 'bg-white'}`}>{label}</button>
+            <button key={id} aria-pressed={filter === id} onClick={() => setFilter(id)} className={`px-4 py-3 rounded-xl text-sm font-bold border ${filter === id ? 'bg-brand-yellow text-black' : 'bg-white'}`}>{label}</button>
           )}
         </div>
         {filter === 'mine' && !globoflexiaAccess && visibleCourses.length === 0 && <p className="py-8 text-gray-500">Aún no tienes talleres disponibles. Solicita acceso al administrador.</p>}
