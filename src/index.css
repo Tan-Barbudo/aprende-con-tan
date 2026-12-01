@@ -181,3 +181,24 @@ input[type="checkbox"] { accent-color: #d97706; width: 1.15rem; height: 1.15rem;
 #login-container a, .academy-install button { min-height: 44px; }
 #login-container a { display: flex; align-items: center; justify-content: center; }
 #login-container a.text-brand-blue { color: #93c5fd; }
+
+/* Aprende con Tan: colorful, scoped brand refresh. */
+.academy-brand { background:#f5f8ff; color:#10264a; }
+.academy-brand header { background:#10264a; border-bottom:4px solid #ffc400 !important; }
+.academy-brand .academy-hero { display:flex; align-items:center; gap:24px; background:#fff; padding:clamp(20px,4vw,42px); border-radius:26px; border:1px solid #dae5f5; box-shadow:0 8px 25px #10264a0d; }
+.academy-brand .academy-hero-copy { flex:1; min-width:0; }
+.academy-brand .academy-hero h1 { color:#10264a; font-family:var(--font-sans)!important; text-transform:none; letter-spacing:-.04em; }
+.academy-brand .academy-mascot { width:min(32%,240px); height:260px; object-fit:contain; }
+.academy-brand img[hidden] { display:none; }
+.academy-brand .academy-course { background:#fff!important; color:#10264a!important; border:1px solid #dae5f5!important; box-shadow:0 6px 20px #10264a0d; border-radius:20px; }
+.academy-brand .academy-course h2 { color:#10264a; font-family:var(--font-sans)!important; text-transform:none; letter-spacing:-.025em; }
+.academy-brand .academy-cover { width:100%; aspect-ratio:16/9; object-fit:contain; background:#f0f5ff; border-radius:12px; margin-bottom:16px; }
+.academy-brand .academy-hero .text-gray-600,.academy-brand .academy-course .text-gray-500,.academy-brand .academy-course .text-gray-300 { color:#425572!important; }
+.academy-brand .academy-course .text-brand-yellow,.academy-brand .academy-hero .text-amber-300 { color:#164da2!important; }
+.academy-brand .academy-course .text-brand-green { color:#08774e; }
+.academy-brand .academy-course .text-brand-blue { color:#174c9f; }
+.academy-brand .academy-course .bg-white\/10 { background:#dce6f4; }
+.academy-brand .academy-install button { color:#164da2; border-color:#164da2; }
+.academy-brand .academy-install .text-stone-300 { color:#425572; }
+.academy-brand .academy-course:focus-visible { outline:3px solid #165bba; outline-offset:3px; }
+@media(max-width:639px){ .academy-brand .academy-hero { flex-direction:column-reverse; align-items:stretch; } .academy-brand .academy-mascot { width:100%; height:150px; } }
