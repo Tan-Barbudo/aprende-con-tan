@@ -57,3 +57,5 @@ jobs:
       - name: Publicar en GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+
+# Rebuild after repository rename to aprende-con-tan.
