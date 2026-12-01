@@ -126,7 +126,8 @@ export default function Dashboard({
           setActiveTab('video');
           setSidebarOpen(false);
         }}
-        className={`w-full text-start p-2.5 rounded-xl border-2 transition-all flex items-center justify-between gap-2 ${
+        aria-current={active ? "step" : undefined}
+        className={`academy-module w-full text-start p-2.5 rounded-xl border-2 transition-all flex items-center justify-between gap-2 ${
           !unlocked
             ? 'opacity-50 cursor-not-allowed bg-black/5 border-transparent text-gray-400'
             : active
@@ -145,7 +146,7 @@ export default function Dashboard({
             <div className="w-4 h-4 border-2 border-brand-dark/20 rounded-full flex-shrink-0" />
           )}
 
-          <span className={`text-xs font-bold truncate ${active ? 'text-brand-dark font-black' : ''}`}>
+          <span className={`text-sm font-bold truncate ${active ? 'text-brand-dark font-black' : ''}`}>
             {isBonus
               ? `Bonus ${bonusModules.findIndex((bonus) => bonus.id === m.id) + 1}`
               : m.order === 0 ? 'Introducción' : `Módulo ${m.order}`}
@@ -162,7 +163,7 @@ export default function Dashboard({
   };
 
   return (
-    <div className="min-h-screen bg-[#FFFDF9] flex flex-col" id="dashboard-wrapper">
+    <div className="academy-classroom min-h-screen bg-[#FFFDF9] flex flex-col" id="dashboard-wrapper">
       <header className="bg-brand-dark border-b-4 border-brand-dark sticky top-0 z-40 text-white" id="main-header">
         <div className="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between">
           <div className="flex items-center gap-3">
@@ -185,14 +186,12 @@ export default function Dashboard({
 
             <div className="flex items-center gap-3">
               <img
-                src={import.meta.env.BASE_URL + 'tan-con-globos-optimized.webp'}
+                src={import.meta.env.BASE_URL + 'branding/logo.webp'}
                 alt="Tan Barbudo"
-                className="w-12 h-12 rounded-full border-2 border-white bg-white object-contain"
+                className="w-16 h-12 object-contain"
               />
 
-              <div className="hidden sm:block bg-brand-red text-white text-base md:text-xl font-display font-bold px-3 py-1.5 rounded-xl border border-brand-yellow transform -rotate-1 tracking-tight">
-                <span className="text-brand-yellow">T</span>AN <span className="text-brand-green">B</span>ARBUDO
-              </div>
+              <div className="hidden sm:block font-bold text-base">Aprende con Tan</div>
 
               <span className="hidden md:inline-block text-[10px] uppercase font-bold tracking-widest text-[#FFF4E6] opacity-85">
                 Diversión que transforma corazones
@@ -260,6 +259,7 @@ export default function Dashboard({
                 Programa del Curso
               </h3>
               <button
+                aria-label="Cerrar listado de módulos"
                 className="lg:hidden p-1.5 hover:bg-gray-100 rounded-full"
                 onClick={() => setSidebarOpen(false)}
               >
@@ -299,7 +299,8 @@ export default function Dashboard({
           </div>
         </aside>
 
-        <main className="flex-1 p-4 md:p-6 lg:p-8 overflow-y-auto max-w-5xl mx-auto space-y-6" id="dashboard-main-panel">
+        <main className="flex-1 min-w-0 w-full p-4 md:p-6 lg:p-8 overflow-y-auto max-w-6xl mx-auto space-y-6" id="dashboard-main-panel">
+          <section className="academy-class-hero"><img src={import.meta.env.BASE_URL + 'branding/globoflexia.webp'} alt="Curso online de Globoflexia" width="960" height="540"/><div><p>Aprende con Tan</p><h1>Globoflexia</h1><p>Continúa tu aprendizaje paso a paso.</p></div></section>
           <div className="bg-white border-4 border-brand-dark rounded-3xl p-5 md:p-6 sticker-shadow grid grid-cols-1 md:grid-cols-3 gap-6" id="progress-metric-plate">
             <div className="md:col-span-1 flex items-center gap-4 border-b md:border-b-0 md:border-r border-dashed border-gray-200 pb-4 md:pb-0 md:pr-4">
               <div className="relative w-16 h-16 rounded-full bg-brand-beige flex items-center justify-center border-3 border-brand-dark flex-shrink-0">
