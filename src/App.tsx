@@ -59,7 +59,7 @@ const formatDate = (value: FirestoreTimestamp) => {
 };
 
 const avatarFor = (user: User) =>
-  user.photoURL || `https://api.dicebear.com/7.x/adventurer/svg?seed=${encodeURIComponent(user.uid)}`;
+  user.photoURL || (import.meta.env.BASE_URL + 'logo.jpg');
 
 export default function App() {
   const [authUser, setAuthUser] = useState<User | null>(null);
@@ -377,7 +377,7 @@ export default function App() {
     } catch (error: any) {
       if (error?.code !== 'auth/popup-closed-by-user') {
         console.error('Error al ingresar con Google:', safeErrorCode(error));
-        const errorCode = typeof error?.code === 'string' ? error.code : 'error-desconocido';
+        const errorCode = safeErrorCode(error);
         const friendlyMessage: Record<string, string> = {
           'auth/popup-blocked': 'El navegador bloqueó la ventana de Google. Permite las ventanas emergentes y vuelve a intentarlo.',
           'auth/unauthorized-domain': 'Este dominio todavía no está autorizado en Firebase.',
@@ -440,7 +440,7 @@ export default function App() {
     await addDoc(collection(db, 'forum'), {
       authorUid: authUser.uid,
       authorName: profile.displayName,
-      authorAvatar: profile.photoURL,
+      authorAvatar: '',
       authorRole: profile.role === 'admin' ? 'Admin' : 'Alumno',
       content,
       category,
@@ -456,7 +456,7 @@ export default function App() {
     await addDoc(collection(db, 'forum', commentId, 'replies'), {
       authorUid: authUser.uid,
       authorName: profile.displayName,
-      authorAvatar: profile.photoURL,
+      authorAvatar: '',
       authorRole: profile.role === 'admin' ? 'Admin' : 'Alumno',
       content,
       createdAt: serverTimestamp(),
