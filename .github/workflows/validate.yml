@@ -19,6 +19,15 @@ jobs:
       - run: sudo apt-get update && sudo apt-get install -y imagemagick
       - run: node scripts/generate-icons.mjs
       - run: npm run build
+      - name: Validar recursos de identidad visual
+        run: |
+          for image in banner logo tan globoflexia malabarismo trucos clown evangelismo; do
+            test -s "dist/branding/$image.webp"
+            identify "dist/branding/$image.webp"
+          done
+          grep -F 'branding/banner.webp' dist/talleres/index.html
+          grep -F 'branding/globoflexia.webp' dist/talleres/globoflexia/index.html
+          grep -F 'branding/evangelismo.webp' dist/talleres/evangelismo-creativo/index.html
       - name: Validar catálogo público
         run: |
           for course in globoflexia malabarismo evangelismo-creativo clown trucos; do

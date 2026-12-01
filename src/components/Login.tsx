@@ -11,7 +11,7 @@ interface LoginProps {
 
 export default function Login({ onGoogleSignIn, isLoading, error }: LoginProps) {
   return (
-    <div className="min-h-screen bg-[#FFFBF5] flex flex-col items-center justify-between p-4 relative overflow-hidden" id="login-container">
+    <div className="academy-login min-h-screen bg-[#FFFBF5] flex flex-col items-center justify-between p-4 relative overflow-hidden" id="login-container">
       <div className="absolute -top-10 -left-10 w-40 h-40 rounded-full bg-brand-yellow/10 blur-xl pointer-events-none" />
       <div className="absolute top-1/2 -right-20 w-60 h-60 rounded-full bg-brand-red/10 blur-2xl pointer-events-none" />
       <div className="absolute -bottom-20 left-1/3 w-80 h-80 rounded-full bg-brand-green/10 blur-3xl pointer-events-none" />
@@ -37,16 +37,16 @@ export default function Login({ onGoogleSignIn, isLoading, error }: LoginProps) 
         >
           <div className="text-center mb-7">
             <img
-              src={import.meta.env.BASE_URL + 'logo.jpg'}
+              src={import.meta.env.BASE_URL + 'branding/logo.webp'}
               alt="Tan Barbudo"
               className="h-28 mx-auto object-contain drop-shadow-md"
             />
 
             <div className="flex justify-center items-center gap-3 bg-brand-yellow/10 border border-brand-yellow/30 rounded-2xl p-2.5 mt-4 max-w-sm mx-auto">
               <img
-                src={import.meta.env.BASE_URL + 'tan-con-globos-optimized.webp'}
-                alt="Tan Barbudo con globos"
-                className="w-16 h-16 object-contain rounded-xl border border-brand-dark/10"
+                src={import.meta.env.BASE_URL + 'branding/tan.webp'}
+                alt="Payaso Tan Barbudo"
+                className="w-20 h-24 object-contain"
               />
               <div className="text-left">
                 <h1 className="text-sm font-display font-medium text-brand-yellow leading-tight">
