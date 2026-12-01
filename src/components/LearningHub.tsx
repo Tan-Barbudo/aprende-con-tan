@@ -72,7 +72,7 @@ export default function LearningHub({ profile, modules, stats, onOpenCourse, onL
       <header className="bg-brand-dark text-white border-b-4 border-brand-dark">
         <div className="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-4">
           <div className="flex items-center gap-3">
-            <img src="/New-Curso-Globoflexia-Junio/logo.jpg" alt="Tan Barbudo" className="w-12 h-12 rounded-full bg-white object-contain border-2 border-white" />
+            <img src={import.meta.env.BASE_URL + 'logo.jpg'} alt="Tan Barbudo" className="w-12 h-12 rounded-full bg-white object-contain border-2 border-white" />
             <div>
               <p className="font-display font-bold text-lg leading-none">Aprende con Tan</p>
               <p className="text-[10px] text-gray-400 mt-1">Creatividad, herramientas y diversión con propósito.</p>
