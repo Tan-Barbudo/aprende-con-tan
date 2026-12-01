@@ -31,7 +31,7 @@ const themes = {
   green: { page: 'bg-[#F5FFF8]', accent: 'bg-brand-green', soft: 'bg-brand-green/10 text-brand-green border-brand-green/30', button: 'bg-brand-green hover:bg-green-600', active: 'border-brand-green bg-brand-green/10' },
 };
 
-export default function IntroCourse({ title, subtitle, modules, accent, emoji = '✨', completedLessons, plannedLessons, onToggleComplete, onBack }: IntroCourseProps) {
+export default function IntroCourse({ title, subtitle, modules, accent, completedLessons, plannedLessons, onToggleComplete, onBack }: IntroCourseProps) {
   const theme = themes[accent];
   const isUnlocked = (index: number) => index === 0 || completedLessons.includes(modules[index - 1].id);
   const firstPending = modules.findIndex((module, index) => isUnlocked(index) && !completedLessons.includes(module.id));
@@ -56,26 +56,26 @@ export default function IntroCourse({ title, subtitle, modules, accent, emoji = 
   };
 
   return (
-    <div className="academy-intro min-h-screen text-brand-dark">
-      <header className="bg-brand-dark text-white border-b-4 border-brand-dark">
+    <div className="academy-intro academy-classroom min-h-screen text-brand-dark">
+      <header className="academy-class-header bg-brand-dark text-white border-b-4 border-brand-dark">
         <div className="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-4">
           <button onClick={onBack} className="inline-flex items-center gap-2 px-3 py-2 rounded-xl border border-white/20 hover:bg-white/10 text-xs font-bold">
             <ArrowLeft className="w-4 h-4" /> Todos los cursos
           </button>
           <div className="flex items-center gap-2">
-            <img src={import.meta.env.BASE_URL + 'logo.jpg'} alt="Tan Barbudo" className="w-10 h-10 rounded-full bg-white object-contain border-2 border-white" />
+            <img src={import.meta.env.BASE_URL + 'branding/logo.webp'} alt="Tan Barbudo" className="w-14 h-12 object-contain" />
             <span className="font-display font-bold hidden sm:inline">Aprende con Tan</span>
           </div>
         </div>
       </header>
 
       <main className="max-w-6xl mx-auto px-4 py-8 md:py-12">
-        <section className="bg-brand-dark text-white border-4 border-brand-dark rounded-3xl p-6 md:p-8 sticker-shadow-lg overflow-hidden relative">
+        <section className="academy-intro-hero bg-brand-dark text-white border-4 border-brand-dark rounded-3xl p-6 md:p-8 sticker-shadow-lg overflow-hidden relative">
           <div className={`absolute -right-12 -top-12 w-44 h-44 rounded-full ${theme.accent} opacity-20`} />
           <div className="relative grid grid-cols-1 md:grid-cols-[1fr_auto] gap-6 items-center">
             <div>
-              <div className="flex items-center gap-3">
-                <div className={`w-14 h-14 rounded-2xl ${theme.accent} flex items-center justify-center text-3xl border-2 border-white/20`}>{emoji}</div>
+              <div className="flex flex-wrap items-center gap-3">
+                <img className="academy-intro-cover" src={import.meta.env.BASE_URL + (accent === 'blue' ? 'branding/malabarismo.webp' : 'branding/evangelismo.webp')} alt={title} width="960" height="540" />
                 <div className={`inline-flex items-center gap-2 px-3 py-1.5 rounded-full border text-[10px] font-bold uppercase tracking-widest ${theme.soft}`}>
                   <Sparkles className="w-3.5 h-3.5" /> Curso disponible
                 </div>
@@ -126,11 +126,11 @@ export default function IntroCourse({ title, subtitle, modules, accent, emoji = 
               const completed = completedLessons.includes(module.id);
               const active = module.id === activeModule.id;
               return (
-                <button key={module.id} type="button" disabled={!unlocked} onClick={() => setActiveModuleId(module.id)} className={`w-full flex items-center gap-3 p-3 rounded-2xl border-2 text-left transition-colors ${active ? theme.active : 'border-transparent hover:bg-gray-50'} ${!unlocked ? 'opacity-50 cursor-not-allowed' : ''}`}>
+                <button key={module.id} type="button" disabled={!unlocked} onClick={() => setActiveModuleId(module.id)} aria-current={active ? "step" : undefined} className={`academy-module w-full flex items-center gap-3 p-3 rounded-2xl border-2 text-left transition-colors ${active ? theme.active : 'border-transparent hover:bg-gray-50'} ${!unlocked ? 'opacity-50 cursor-not-allowed' : ''}`}>
                   {completed ? <CheckCircle2 className="w-5 h-5 text-brand-green flex-shrink-0" /> : unlocked ? <PlayCircle className="w-5 h-5 flex-shrink-0" /> : <Lock className="w-5 h-5 flex-shrink-0" />}
                   <div className="min-w-0">
                     <p className="text-[9px] font-bold uppercase tracking-wider text-gray-400">{index === 0 ? 'Introducción' : `Módulo ${index}`}</p>
-                    <p className="text-xs font-bold leading-tight mt-0.5">{module.title}</p>
+                    <p className="text-sm font-bold leading-tight mt-0.5">{module.title}</p>
                   </div>
                 </button>
               );
