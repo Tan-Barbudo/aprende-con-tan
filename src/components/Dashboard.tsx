@@ -25,8 +25,8 @@ import {
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import VideoPlayer from './VideoPlayer';
-import ForumTab from './ForumTab';
-import BalloonInflater from './BalloonInflater';
+const ForumTab = React.lazy(() => import('./ForumTab'));
+const BalloonInflater = React.lazy(() => import('./BalloonInflater'));
 
 interface DashboardProps {
   currentUserProfile: AcademyUser;
@@ -178,7 +178,7 @@ export default function Dashboard({
 
             <div className="flex items-center gap-3">
               <img
-                src={import.meta.env.BASE_URL + 'tan-con-globos.png'}
+                src={import.meta.env.BASE_URL + 'tan-con-globos-optimized.webp'}
                 alt="Tan Barbudo"
                 className="w-12 h-12 rounded-full border-2 border-white bg-white object-contain"
               />
@@ -447,13 +447,13 @@ export default function Dashboard({
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0 }}
                 >
-                  <ForumTab
+                  <React.Suspense fallback={<p role="status">Cargando foro…</p>}><ForumTab
                     comments={forumComments}
                     currentUser={currentUser}
                     onAddComment={onAddComment}
                     onAddReply={onAddReply}
                     onToggleLike={onToggleCommentLike}
-                  />
+                  /></React.Suspense>
                 </motion.div>
               )}
 
@@ -465,7 +465,7 @@ export default function Dashboard({
                   exit={{ opacity: 0 }}
                   className="max-w-xl mx-auto"
                 >
-                  <BalloonInflater />
+                  <React.Suspense fallback={<p role="status">Cargando actividad…</p>}><BalloonInflater /></React.Suspense>
                 </motion.div>
               )}
 

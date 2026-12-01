@@ -19,6 +19,13 @@ jobs:
       - run: sudo apt-get update && sudo apt-get install -y imagemagick
       - run: node scripts/generate-icons.mjs
       - run: npm run build
+      - name: Verificar imagen optimizada y división del código
+        run: |
+          test -s dist/tan-con-globos-optimized.webp
+          test "$(wc -c < dist/tan-con-globos-optimized.webp)" -lt "$(wc -c < public/tan-con-globos.png)"
+          ls dist/assets/Dashboard-*.js dist/assets/IntroCourse-*.js dist/assets/AdminUsersPanel-*.js
+          test -s dist/google5905fb2cd2d0264e.html
+          wc -c dist/assets/*.js dist/tan-con-globos-optimized.webp
       - run: test -s dist/icon-192.png && test -s dist/icon-512.png && test -s dist/manifest.webmanifest && test -s dist/sw.js
       - name: Verificar compilación con el futuro nombre
         env:
