@@ -71,7 +71,7 @@ export default function LearningHub({ profile, modules, stats, onOpenCourse, onL
   return (
     <div className="academy-hub academy-brand min-h-screen text-brand-dark">
       <header className="bg-brand-dark text-white border-b-4 border-brand-dark">
-        <div className="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-4">
+        <div className="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between gap-4">
           <div className="flex items-center gap-3">
             <img src={import.meta.env.BASE_URL + 'branding/logo.webp'} alt="Tan Barbudo" className="w-16 h-12 object-contain" />
             <div>
@@ -91,9 +91,9 @@ export default function LearningHub({ profile, modules, stats, onOpenCourse, onL
         </div>
       </header>
 
-      <main className="max-w-6xl mx-auto px-4 py-8 md:py-12">
+      <main className="max-w-7xl mx-auto px-4 py-8 md:py-12">
         <div className="academy-hero mb-8">
-          <div className="academy-hero-copy"><div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-brand-yellow/10 border border-brand-yellow/40 text-[10px] font-bold uppercase tracking-widest">
+          <div className="academy-hero-copy"><div className="academy-kicker inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-brand-yellow/10 border border-brand-yellow/40 text-xs font-bold uppercase tracking-widest">
             <Sparkles className="w-3.5 h-3.5 text-brand-yellow" /> Tu espacio para aprender
           </div>
           <h1 className="font-display text-3xl md:text-5xl font-black mt-4">¿Qué quieres aprender hoy?</h1>
@@ -105,27 +105,27 @@ export default function LearningHub({ profile, modules, stats, onOpenCourse, onL
         </div>
 
         {profile.role === 'admin' && (
-          <button onClick={onOpenAdmin} className="mb-5 w-full sm:w-auto px-5 py-3 rounded-xl border border-brand-yellow font-bold text-sm text-brand-yellow">Panel de administración</button>
+          <button onClick={onOpenAdmin} className="academy-admin mb-5 w-full sm:w-auto px-5 py-3 rounded-xl border border-brand-yellow font-bold text-sm text-brand-yellow">Panel de administración</button>
         )}
-        {resumable && <button onClick={() => onOpenCourse(resumable.id)} className="mb-6 w-full flex items-center justify-between gap-3 rounded-2xl bg-brand-yellow/10 border border-brand-yellow px-5 py-4 text-left">
+        {resumable && <button onClick={() => onOpenCourse(resumable.id)} className="academy-resume mb-6 w-full flex items-center justify-between gap-3 rounded-2xl bg-brand-yellow/10 border border-brand-yellow px-5 py-4 text-left">
           <span><span className="block text-xs text-brand-yellow font-bold">CONTINÚA APRENDIENDO</span><span className="block font-bold mt-1">{resumable.label}</span></span><ArrowRight className="w-5 h-5 shrink-0"/>
         </button>}
-        <div className="flex flex-wrap gap-2 mb-5" aria-label="Filtrar talleres">
+        <div className="academy-filters flex flex-wrap gap-2 mb-5" aria-label="Filtrar talleres">
           {([['all','Todos los talleres'],['mine','Mis talleres']] as const).map(([id,label]) =>
             <button key={id} aria-pressed={filter === id} onClick={() => setFilter(id)} className={`px-4 py-3 rounded-xl text-sm font-bold border ${filter === id ? 'bg-brand-yellow text-black' : 'bg-white'}`}>{label}</button>
           )}
         </div>
         {filter === 'mine' && !globoflexiaAccess && visibleCourses.length === 0 && <p className="py-8 text-gray-500">Aún no tienes talleres disponibles. Solicita acceso al administrador.</p>}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-          {(filter === 'all' || globoflexiaAccess) && <button disabled={!globoflexiaAccess} onClick={() => onOpenCourse('globoflexia')} className="academy-course academy-globoflexia text-left bg-brand-dark text-white border-4 border-brand-dark rounded-3xl p-5 group flex flex-col justify-between">
+        <div className="academy-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          {(filter === 'all' || globoflexiaAccess) && <button disabled={!globoflexiaAccess} onClick={() => onOpenCourse('globoflexia')} className="academy-course academy-globoflexia text-left bg-brand-dark text-white border-4 border-brand-dark rounded-3xl p-5 group">
             <div>
-              <img className="academy-cover" src={import.meta.env.BASE_URL + 'branding/globoflexia.webp'} alt="Curso online de globoflexia" loading="lazy" onError={e => { e.currentTarget.hidden = true; }} /><div className="w-16 h-16 rounded-2xl bg-brand-yellow flex items-center justify-center text-4xl border-2 border-white/30">🎈</div>
-              <span className="inline-flex mt-5 px-3 py-1 bg-brand-green text-white rounded-full text-[9px] font-bold uppercase tracking-wider">{globoflexiaAccess ? 'Disponible' : 'Sin acceso'}</span>
-              <h2 className="font-display text-3xl font-black mt-3">Globoflexia</h2>
+              <img className="academy-cover" src={import.meta.env.BASE_URL + 'branding/globoflexia.webp'} alt="Curso online de globoflexia" loading="lazy" onError={e => { e.currentTarget.hidden = true; }} />
+              <span className="inline-flex mt-1 px-3 py-1 bg-brand-green text-white rounded-full text-[11px] font-bold uppercase tracking-wider">{globoflexiaAccess ? 'Disponible' : 'Sin acceso'}</span>
+              <h2 className="font-display text-lg font-black mt-3">Globoflexia</h2>
               <p className="text-sm text-gray-300 mt-2 leading-relaxed">Técnicas, figuras, personajes, eventos y cuatro bonus especiales.</p>
             </div>
-            <div className="mt-8">
-              <div className="flex justify-between text-[10px] font-bold mb-2"><span>{completedCount} de {availableModules.length} clases</span><span>{progress}%</span></div>
+            <div className="academy-course-bottom mt-4">
+              <div className="flex justify-between text-xs font-bold mb-2"><span>{completedCount} de {availableModules.length} clases</span><span>{progress}%</span></div>
               <div className="h-2.5 bg-white/10 rounded-full overflow-hidden"><div className="h-full bg-brand-green" style={{ width: `${progress}%` }} /></div>
               <div className="mt-5 flex items-center justify-between font-display font-bold text-sm uppercase text-brand-yellow">
                 <span>{!globoflexiaAccess ? 'Solicita acceso al administrador' : completedCount > 0 ? 'Continuar aprendiendo' : 'Comenzar curso'}</span>
@@ -149,29 +149,29 @@ export default function LearningHub({ profile, modules, stats, onOpenCourse, onL
                 className={`academy-course w-full text-left bg-white border-3 border-brand-dark rounded-3xl p-5 ${accessible ? 'hover:-translate-y-0.5 transition-transform group' : 'opacity-100'}`}
               >
                 <img className="academy-cover" src={import.meta.env.BASE_URL + 'branding/' + course.id + '.webp'} alt={course.title} loading="lazy" onError={e => { e.currentTarget.hidden = true; }} />
-                <div className="flex items-start gap-4">
-                  <div className={`w-12 h-12 rounded-2xl ${course.background} flex items-center justify-center border border-brand-dark/10 flex-shrink-0`}>
+                <div className="flex items-start gap-3">
+                  <div className={`w-10 h-10 rounded-xl ${course.background} flex items-center justify-center border border-brand-dark/10 flex-shrink-0`}>
                     <Icon className={`w-6 h-6 ${course.color}`} />
                   </div>
                   <div className="min-w-0 flex-1">
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <h2 className="font-display text-lg font-black">{course.title}</h2>
-                      <span className={`px-2.5 py-1 border rounded-full text-[8px] font-bold uppercase tracking-wider ${accessible ? 'bg-brand-green/10 border-brand-green/30 text-brand-green' : 'bg-gray-100 border-gray-300 text-gray-500'}`}>
+                      <span className={`px-2.5 py-1 border rounded-full text-[11px] font-bold uppercase tracking-wider ${accessible ? 'bg-brand-green/10 border-brand-green/30 text-brand-green' : 'bg-gray-100 border-gray-300 text-gray-500'}`}>
                         {accessible ? (courseCompleted ? 'Completado' : 'Disponible') : course.available ? 'Sin acceso' : 'Próximamente'}
                       </span>
                     </div>
-                    <p className="text-xs text-gray-500 mt-2 leading-relaxed">{course.description}</p>
+                    <p className="text-sm text-gray-500 mt-2 leading-relaxed">{course.description}</p>
                   </div>
                 </div>
                 {accessible && course.plannedLessons && (
-                  <div className="mt-4">
-                    <div className="flex justify-between text-[10px] font-bold mb-2"><span>{courseCompletedCount} de {course.plannedLessons} clases previstas</span><span>{Math.round(courseCompletedCount / course.plannedLessons * 100)}%</span></div>
+                  <div className="academy-course-bottom mt-4">
+                    <div className="flex justify-between text-xs font-bold mb-2"><span>{courseCompletedCount} de {course.plannedLessons} clases previstas</span><span>{Math.round(courseCompletedCount / course.plannedLessons * 100)}%</span></div>
                     <div className="h-2 bg-gray-100 rounded-full overflow-hidden"><div className="h-full bg-brand-green" style={{width: `${courseCompletedCount / course.plannedLessons * 100}%`}} /></div>
-                    {courseModuleIds.length < course.plannedLessons && <p className="text-[10px] text-gray-500 mt-2">{courseModuleIds.length} clases publicadas. Próximamente más contenido.</p>}
+                    {courseModuleIds.length < course.plannedLessons && <p className="text-xs text-gray-500 mt-2">{courseModuleIds.length} clases publicadas. Próximamente más contenido.</p>}
                   </div>
                 )}
                 {accessible && (
-                  <div className={`mt-4 flex items-center justify-between text-[10px] font-bold uppercase ${course.color}`}>
+                  <div className={`mt-4 flex items-center justify-between text-sm font-bold uppercase ${course.color}`}>
                     <span>{courseCompleted ? 'Curso completado' : courseStarted ? 'Continuar aprendiendo' : 'Comenzar curso'}</span>
                     <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                   </div>
