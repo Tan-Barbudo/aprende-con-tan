@@ -15,7 +15,7 @@ if (isFirebaseConfigured) {
     db = getFirestore(app);
     auth = getAuth(app);
   } catch (error) {
-    console.error("Error initializing Firebase:", error);
+    console.error("Error initializing Firebase");
   }
 }
 
@@ -31,32 +31,12 @@ export enum OperationType {
   WRITE = 'write',
 }
 
-export interface FirestoreErrorInfo {
-  error: string;
-  operationType: OperationType;
-  path: string | null;
-  authInfo: {
-    userId?: string | null;
-    email?: string | null;
-    emailVerified?: boolean | null;
-    isAnonymous?: boolean | null;
-    tenantId?: string | null;
-  }
+// Never log raw errors, account details or document paths in the browser.
+export function safeErrorCode(error: unknown): string {
+  const code = typeof error === 'object' && error !== null && 'code' in error ? error.code : null;
+  return typeof code === 'string' && /^(?:(?:auth|firestore)\/)?(?:permission-denied|unavailable|unauthenticated|not-found|failed-precondition|aborted|cancelled|deadline-exceeded|resource-exhausted|internal|unknown|network-request-failed|popup-closed-by-user|popup-blocked|unauthorized-domain|cancelled-popup-request|invalid-argument)$/.test(code) ? code : 'unknown';
 }
-
-export function handleFirestoreError(error: unknown, operationType: OperationType, path: string | null) {
-  const errInfo: FirestoreErrorInfo = {
-    error: error instanceof Error ? error.message : String(error),
-    authInfo: {
-      userId: auth?.currentUser?.uid || null,
-      email: auth?.currentUser?.email || null,
-      emailVerified: auth?.currentUser?.emailVerified || null,
-      isAnonymous: auth?.currentUser?.isAnonymous || null,
-      tenantId: auth?.currentUser?.tenantId || null,
-    },
-    operationType,
-    path
-  };
-  console.error('Firestore Error: ', JSON.stringify(errInfo));
-  throw new Error(JSON.stringify(errInfo));
+export function handleFirestoreError(error: unknown, operationType: OperationType, _path: string | null) {
+  console.error('Firestore Error:', operationType, safeErrorCode(error));
+  throw new Error('No se pudo completar la operación.');
 }
