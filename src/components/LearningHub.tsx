@@ -73,7 +73,7 @@ export default function LearningHub({ profile, modules, stats, onOpenCourse, onL
       <header className="bg-brand-dark text-white border-b-4 border-brand-dark">
         <div className="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-4">
           <div className="flex items-center gap-3">
-            <img src={import.meta.env.BASE_URL + 'logo.jpg'} alt="Tan Barbudo" className="w-12 h-12 rounded-full bg-white object-contain border-2 border-white" />
+            <img src={import.meta.env.BASE_URL + 'branding/logo.webp'} alt="Tan Barbudo" className="w-16 h-12 object-contain" />
             <div>
               <p className="font-display font-bold text-lg leading-none">Aprende con Tan</p>
               <p className="text-[10px] text-gray-400 mt-1">Creatividad, herramientas y diversión con propósito.</p>
@@ -146,7 +146,7 @@ export default function LearningHub({ profile, modules, stats, onOpenCourse, onL
               <CourseWrapper
                 key={course.id}
                 {...(accessible ? { onClick: () => onOpenCourse(course.id), type: 'button' as const } : {})}
-                className={`academy-course w-full text-left bg-white border-3 border-brand-dark rounded-3xl p-5 ${accessible ? 'hover:-translate-y-0.5 transition-transform group' : 'opacity-70'}`}
+                className={`academy-course w-full text-left bg-white border-3 border-brand-dark rounded-3xl p-5 ${accessible ? 'hover:-translate-y-0.5 transition-transform group' : 'opacity-100'}`}
               >
                 <img className="academy-cover" src={import.meta.env.BASE_URL + 'branding/' + course.id + '.webp'} alt={course.title} loading="lazy" onError={e => { e.currentTarget.hidden = true; }} />
                 <div className="flex items-start gap-4">
