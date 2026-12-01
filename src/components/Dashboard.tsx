@@ -178,7 +178,7 @@ export default function Dashboard({
 
             <div className="flex items-center gap-3">
               <img
-                src="/New-Curso-Globoflexia-Junio/tan-con-globos.png"
+                src={import.meta.env.BASE_URL + 'tan-con-globos.png'}
                 alt="Tan Barbudo"
                 className="w-12 h-12 rounded-full border-2 border-white bg-white object-contain"
               />
