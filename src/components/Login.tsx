@@ -90,6 +90,14 @@ export default function Login({ onGoogleSignIn, isLoading, error }: LoginProps) 
 
           <a href={import.meta.env.BASE_URL + 'talleres/'} className="block text-center mt-4 text-sm font-bold underline text-brand-blue">Conoce todos los talleres</a>
           <a href="https://wa.me/message/4KJH22ULJCVYH1" target="_blank" rel="noopener noreferrer" className="block text-center mt-3 py-3 px-4 rounded-xl bg-[#146c43] text-white text-sm font-bold">Inscripciones por WhatsApp</a>
+          <a href={import.meta.env.BASE_URL + 'biblia-creativa/'} className="block mt-5 border-2 border-brand-dark rounded-2xl overflow-hidden bg-[#FFFBF5] hover:shadow-md transition-shadow text-left">
+            <img src={import.meta.env.BASE_URL + 'branding/biblia-creativa.webp'} alt="Biblia Creativa IA" width="1200" height="675" className="w-full h-auto object-contain" loading="lazy" />
+            <div className="p-3">
+              <p className="text-sm font-bold text-brand-dark">Biblia Creativa IA</p>
+              <p className="text-xs text-gray-600 mt-1">60 herramientas para maestros y evangelistas. Acceso gratuito sin registrarte.</p>
+              <span className="mt-2 inline-flex items-center gap-2 text-sm font-bold text-brand-blue">Explorar herramientas <ArrowRight className="w-4 h-4" aria-hidden="true" /></span>
+            </div>
+          </a>
           <InstallApp />
           <p className="text-xs text-gray-400 text-center mt-4 leading-relaxed">
             Usaremos tu nombre, correo y foto de Google solamente para identificarte dentro de la academia.
@@ -111,3 +119,4 @@ export default function Login({ onGoogleSignIn, isLoading, error }: LoginProps) 
     </div>
   );
 }
+
