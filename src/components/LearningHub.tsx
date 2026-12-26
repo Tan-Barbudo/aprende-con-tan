@@ -119,6 +119,25 @@ export default function LearningHub({ profile, modules, stats, onOpenCourse, onL
             </button>}
           </div>
         </section>}
+        <section className="mb-8" aria-labelledby="free-tools-title">
+          <h2 id="free-tools-title" className="academy-section-title">Herramientas gratuitas</h2>
+          <article className="academy-course academy-unified-card">
+            <div className="grid gap-4 sm:grid-cols-[minmax(0,280px)_1fr] items-center">
+              <img className="block w-full rounded-xl aspect-video object-contain" src={import.meta.env.BASE_URL + 'branding/biblia-creativa.webp'} alt="Biblia Creativa IA" loading="lazy" width="1200" height="675" />
+              <div className="flex flex-col justify-center">
+                <div className="academy-card-copy">
+                  <h3>Biblia Creativa IA</h3>
+                  <span className="academy-course-status is-available">Acceso gratuito</span>
+                  <p>60 herramientas de inteligencia artificial para preparar clases bíblicas, actividades y recursos de evangelismo creativo.</p>
+                </div>
+                <a href={import.meta.env.BASE_URL + 'biblia-creativa/'} className="academy-card-action">
+                  <span>Explorar herramientas</span>
+                  <ArrowRight className="w-5 h-5 shrink-0" aria-hidden="true" />
+                </a>
+              </div>
+            </div>
+          </article>
+        </section>
         <h2 className="academy-section-title">Explora tus talleres</h2>
         <div className="academy-filters flex gap-2 mb-5" aria-label="Filtrar talleres">
           {([['all','Todos los talleres'],['mine','Mis talleres']] as const).map(([id,label]) =>
@@ -166,3 +185,4 @@ export default function LearningHub({ profile, modules, stats, onOpenCourse, onL
     </div>
   );
 }
+
