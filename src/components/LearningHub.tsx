@@ -205,11 +205,12 @@ export default function LearningHub({ profile, modules, stats, onOpenCourse, onL
             const completed = ids.filter(id => stats.completedLessons.includes(id)).length;
             const percent = planned ? Math.round(completed / planned * 100) : 0;
             const finished = planned > 0 && completed === planned;
+            const cover = 'cover' in course ? course.cover : undefined;
             return (
               <React.Fragment key={course.id}>
               {showSection && <h2 className="col-span-full academy-section-title mt-6">{course.section}</h2>}
               <article className="academy-course academy-unified-card">
-                <img className="academy-cover" src={import.meta.env.BASE_URL + (course.cover || ('branding/' + course.id + '.webp'))} alt={course.title} loading="lazy" width="960" height="540" />
+                <img className="academy-cover" src={import.meta.env.BASE_URL + (cover || ('branding/' + course.id + '.webp'))} alt={course.title} loading="lazy" width="960" height="540" />
                 <div className="academy-card-copy">
                   <h3>{course.title}</h3>
                   <span className={`academy-course-status ${accessible ? 'is-available' : ''}`}>
