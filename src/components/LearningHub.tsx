@@ -1,6 +1,6 @@
 import InstallApp from './InstallApp';
 import React from 'react';
-import { ArrowRight, CircleDot, Dices, Drama, HeartHandshake, LogOut, Sparkles, Settings, BookOpen } from 'lucide-react';
+import { ArrowRight, CircleDot, Dices, Drama, HeartHandshake, Image as ImageIcon, LogOut, Music, Sparkles, Video, Settings, BookOpen } from 'lucide-react';
 import { AcademyUser, LessonModule, UserStats, hasCourseAccess } from '../types';
 
 interface LearningHubProps {
@@ -15,6 +15,7 @@ interface LearningHubProps {
 const additionalCourses = [
   {
     id: 'malabarismo',
+    section: 'Artes y recursos creativos',
     title: 'Malabarismo básico',
     description: 'Pelotas, frutas, clavas, diábolo, platos chinos y tu primera rutina.',
     icon: CircleDot,
@@ -26,6 +27,7 @@ const additionalCourses = [
   },
   {
     id: 'trucos',
+    section: 'Artes y recursos creativos',
     title: 'Trucos creativos',
     description: 'Elaboración, estructura y presentación de trucos con propósito.',
     icon: Dices,
@@ -35,8 +37,9 @@ const additionalCourses = [
   },
   {
     id: 'clown',
+    section: 'Artes y recursos creativos',
     title: 'Descubre tu clown',
-    description: 'Un recorrido de 28 días para encontrar tu personaje y expresión.',
+    description: 'Un recorrido de 21 días para encontrar tu personaje y expresión.',
     icon: Drama,
     color: 'text-brand-red',
     background: 'bg-brand-red/10',
@@ -44,6 +47,7 @@ const additionalCourses = [
   },
   {
     id: 'evangelismo',
+    section: 'Evangelismo y ministerio infantil',
     title: 'Evangelismo creativo',
     description: 'Herramientas visuales y creativas para compartir el mensaje de Jesús.',
     icon: HeartHandshake,
@@ -52,6 +56,50 @@ const additionalCourses = [
     available: true,
     moduleIds: ['evangelismo-intro', 'evangelismo-mod-1', 'evangelismo-mod-2', 'evangelismo-mod-3', 'evangelismo-mod-4'],
     plannedLessons: 7,
+  },
+  {
+    id: 'ia-introduccion',
+    section: 'Creatividad digital e inteligencia artificial',
+    title: 'Introducción a la IA',
+    description: 'Conoce qué es la inteligencia artificial, qué es un prompt y algunas herramientas gratuitas y de pago.',
+    icon: Sparkles,
+    color: 'text-brand-blue',
+    background: 'bg-brand-blue/10',
+    available: false,
+    cover: 'branding/ia-introduccion.webp',
+  },
+  {
+    id: 'ia-imagenes',
+    section: 'Creatividad digital e inteligencia artificial',
+    title: 'Creación de imágenes',
+    description: 'Explora ideas, prompts y estilos visuales para crear imágenes con inteligencia artificial.',
+    icon: ImageIcon,
+    color: 'text-brand-red',
+    background: 'bg-brand-red/10',
+    available: false,
+    cover: 'branding/ia-imagenes.webp',
+  },
+  {
+    id: 'ia-videos',
+    section: 'Creatividad digital e inteligencia artificial',
+    title: 'Creación de videos',
+    description: 'Lleva tus ideas a videos con herramientas como Google Vids y Flow.',
+    icon: Video,
+    color: 'text-brand-green',
+    background: 'bg-brand-green/10',
+    available: false,
+    cover: 'branding/ia-videos.webp',
+  },
+  {
+    id: 'ia-musica',
+    section: 'Creatividad digital e inteligencia artificial',
+    title: 'Creación de música',
+    description: 'Aprende a desarrollar ideas de canciones y crear música con herramientas de IA como Suno.',
+    icon: Music,
+    color: 'text-brand-yellow',
+    background: 'bg-brand-yellow/10',
+    available: false,
+    cover: 'branding/ia-musica.webp',
   },
 ];
 
@@ -147,22 +195,25 @@ export default function LearningHub({ profile, modules, stats, onOpenCourse, onL
         {filter === 'mine' && !globoflexiaAccess && visibleCourses.length === 0 && <p className="py-8 text-gray-500">Aún no tienes talleres disponibles. Solicita acceso al administrador.</p>}
         <div className="academy-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
           {[
-            { id: 'globoflexia', title: 'Globoflexia', description: 'Técnicas, figuras, personajes, eventos y cuatro bonus especiales.', available: true, moduleIds: availableModules.map(m => m.id), plannedLessons: availableModules.length },
+            { id: 'globoflexia', section: 'Artes y recursos creativos', title: 'Globoflexia', description: 'Técnicas, figuras, personajes, eventos y cuatro bonus especiales.', available: true, moduleIds: availableModules.map(m => m.id), plannedLessons: availableModules.length },
             ...additionalCourses,
-          ].filter(course => filter === 'all' || (course.available && hasCourseAccess(profile, course.id))).map(course => {
+          ].filter(course => filter === 'all' || (course.available && hasCourseAccess(profile, course.id))).map((course, index, courses) => {
             const accessible = course.available && hasCourseAccess(profile, course.id);
+            const showSection = index === 0 || courses[index - 1].section !== course.section;
             const ids = course.moduleIds || [];
             const planned = course.plannedLessons || 0;
             const completed = ids.filter(id => stats.completedLessons.includes(id)).length;
             const percent = planned ? Math.round(completed / planned * 100) : 0;
             const finished = planned > 0 && completed === planned;
             return (
-              <article key={course.id} className="academy-course academy-unified-card">
-                <img className="academy-cover" src={import.meta.env.BASE_URL + 'branding/' + course.id + '.webp'} alt={course.title} loading="lazy" width="960" height="540" />
+              <React.Fragment key={course.id}>
+              {showSection && <h2 className="col-span-full academy-section-title mt-6">{course.section}</h2>}
+              <article className="academy-course academy-unified-card">
+                <img className="academy-cover" src={import.meta.env.BASE_URL + (course.cover || ('branding/' + course.id + '.webp'))} alt={course.title} loading="lazy" width="960" height="540" />
                 <div className="academy-card-copy">
                   <h3>{course.title}</h3>
                   <span className={`academy-course-status ${accessible ? 'is-available' : ''}`}>
-                    {accessible ? (finished ? 'Completado' : 'Disponible') : course.available ? 'Sin acceso' : 'Próximamente'}
+                    {accessible ? (finished ? 'Completado' : 'Disponible') : course.available ? 'Sin acceso' : 'En espera'}
                   </span>
                   <p>{course.description}</p>
                 </div>
@@ -178,6 +229,7 @@ export default function LearningHub({ profile, modules, stats, onOpenCourse, onL
                   {accessible && <ArrowRight className="w-5 h-5 shrink-0" aria-hidden="true" />}
                 </button>
               </article>
+              </React.Fragment>
             );
           })}
         </div>
