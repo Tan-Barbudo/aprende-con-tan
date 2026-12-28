@@ -1,6 +1,6 @@
 import InstallApp from './InstallApp';
 import React from 'react';
-import { ArrowRight, CircleDot, Dices, Drama, HeartHandshake, LogOut, Sparkles } from 'lucide-react';
+import { ArrowRight, CircleDot, Dices, Drama, HeartHandshake, Image as ImageIcon, LogOut, Music, Sparkles, Video } from 'lucide-react';
 import { AcademyUser, LessonModule, UserStats, hasCourseAccess } from '../types';
 
 interface LearningHubProps {
@@ -15,6 +15,7 @@ interface LearningHubProps {
 const additionalCourses = [
   {
     id: 'malabarismo',
+    section: 'Artes y recursos creativos',
     title: 'Malabarismo básico',
     description: 'Pelotas, frutas, clavas, diábolo, platos chinos y tu primera rutina.',
     icon: CircleDot,
@@ -26,6 +27,7 @@ const additionalCourses = [
   },
   {
     id: 'trucos',
+    section: 'Artes y recursos creativos',
     title: 'Trucos creativos',
     description: 'Elaboración, estructura y presentación de trucos con propósito.',
     icon: Dices,
@@ -35,8 +37,9 @@ const additionalCourses = [
   },
   {
     id: 'clown',
+    section: 'Artes y recursos creativos',
     title: 'Descubre tu clown',
-    description: 'Un recorrido de 28 días para encontrar tu personaje y expresión.',
+    description: 'Un recorrido de 21 días para encontrar tu personaje y expresión.',
     icon: Drama,
     color: 'text-brand-red',
     background: 'bg-brand-red/10',
@@ -44,6 +47,7 @@ const additionalCourses = [
   },
   {
     id: 'evangelismo',
+    section: 'Evangelismo y ministerio infantil',
     title: 'Evangelismo creativo',
     description: 'Herramientas visuales y creativas para compartir el mensaje de Jesús.',
     icon: HeartHandshake,
@@ -52,6 +56,50 @@ const additionalCourses = [
     available: true,
     moduleIds: ['evangelismo-intro', 'evangelismo-mod-1', 'evangelismo-mod-2', 'evangelismo-mod-3', 'evangelismo-mod-4'],
     plannedLessons: 7,
+  },
+  {
+    id: 'ia-introduccion',
+    section: 'Creatividad digital e inteligencia artificial',
+    title: 'Introducción a la IA',
+    description: 'Conoce qué es la inteligencia artificial, qué es un prompt y algunas herramientas gratuitas y de pago.',
+    icon: Sparkles,
+    color: 'text-brand-blue',
+    background: 'bg-brand-blue/10',
+    available: false,
+    cover: 'branding/ia-introduccion.webp',
+  },
+  {
+    id: 'ia-imagenes',
+    section: 'Creatividad digital e inteligencia artificial',
+    title: 'Creación de imágenes',
+    description: 'Explora ideas, prompts y estilos visuales para crear imágenes con inteligencia artificial.',
+    icon: ImageIcon,
+    color: 'text-brand-red',
+    background: 'bg-brand-red/10',
+    available: false,
+    cover: 'branding/ia-imagenes.webp',
+  },
+  {
+    id: 'ia-videos',
+    section: 'Creatividad digital e inteligencia artificial',
+    title: 'Creación de videos',
+    description: 'Lleva tus ideas a videos con herramientas como Google Vids y Flow.',
+    icon: Video,
+    color: 'text-brand-green',
+    background: 'bg-brand-green/10',
+    available: false,
+    cover: 'branding/ia-videos.webp',
+  },
+  {
+    id: 'ia-musica',
+    section: 'Creatividad digital e inteligencia artificial',
+    title: 'Creación de música',
+    description: 'Aprende a desarrollar ideas de canciones y crear música con herramientas de IA como Suno.',
+    icon: Music,
+    color: 'text-brand-yellow',
+    background: 'bg-brand-yellow/10',
+    available: false,
+    cover: 'branding/ia-musica.webp',
   },
 ];
 
@@ -117,6 +165,7 @@ export default function LearningHub({ profile, modules, stats, onOpenCourse, onL
         </div>
         {filter === 'mine' && !globoflexiaAccess && visibleCourses.length === 0 && <p className="py-8 text-gray-500">Aún no tienes talleres disponibles. Solicita acceso al administrador.</p>}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          {(filter === 'all' || globoflexiaAccess) && <h2 className="col-span-full font-display text-2xl font-black mt-2">Artes y recursos creativos</h2>}
           {(filter === 'all' || globoflexiaAccess) && <button disabled={!globoflexiaAccess} onClick={() => onOpenCourse('globoflexia')} className="academy-course academy-globoflexia text-left bg-brand-dark text-white border-4 border-brand-dark rounded-3xl p-5 group flex flex-col justify-between">
             <div>
               <img className="academy-cover" src={import.meta.env.BASE_URL + 'branding/globoflexia.webp'} alt="Curso online de globoflexia" loading="lazy" onError={e => { e.currentTarget.hidden = true; }} /><div className="w-16 h-16 rounded-2xl bg-brand-yellow flex items-center justify-center text-4xl border-2 border-white/30">🎈</div>
@@ -134,8 +183,9 @@ export default function LearningHub({ profile, modules, stats, onOpenCourse, onL
             </div>
           </button>}
 
-          {visibleCourses.map((course) => {
+          {visibleCourses.map((course, index) => {
             const Icon = course.icon;
+            const showSection = course.section !== 'Artes y recursos creativos' && (index === 0 || visibleCourses[index - 1]?.section !== course.section);
             const courseModuleIds = course.moduleIds || [];
             const courseCompletedCount = courseModuleIds.filter((id) => stats.completedLessons.includes(id)).length;
             const courseCompleted = Boolean(course.plannedLessons && courseCompletedCount === course.plannedLessons);
@@ -143,12 +193,13 @@ export default function LearningHub({ profile, modules, stats, onOpenCourse, onL
             const accessible = course.available && hasCourseAccess(profile, course.id);
             const CourseWrapper = accessible ? 'button' : 'article';
             return (
+              <React.Fragment key={course.id}>
+              {showSection && <h2 className="col-span-full font-display text-2xl font-black mt-5">{course.section}</h2>}
               <CourseWrapper
-                key={course.id}
                 {...(accessible ? { onClick: () => onOpenCourse(course.id), type: 'button' as const } : {})}
                 className={`academy-course w-full text-left bg-white border-3 border-brand-dark rounded-3xl p-5 ${accessible ? 'hover:-translate-y-0.5 transition-transform group' : 'opacity-100'}`}
               >
-                <img className="academy-cover" src={import.meta.env.BASE_URL + 'branding/' + course.id + '.webp'} alt={course.title} loading="lazy" onError={e => { e.currentTarget.hidden = true; }} />
+                <img className="academy-cover" src={import.meta.env.BASE_URL + (course.cover || ('branding/' + course.id + '.webp'))} alt={course.title} loading="lazy" onError={e => { e.currentTarget.hidden = true; }} />
                 <div className="flex items-start gap-4">
                   <div className={`w-12 h-12 rounded-2xl ${course.background} flex items-center justify-center border border-brand-dark/10 flex-shrink-0`}>
                     <Icon className={`w-6 h-6 ${course.color}`} />
@@ -157,7 +208,7 @@ export default function LearningHub({ profile, modules, stats, onOpenCourse, onL
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <h2 className="font-display text-lg font-black">{course.title}</h2>
                       <span className={`px-2.5 py-1 border rounded-full text-[8px] font-bold uppercase tracking-wider ${accessible ? 'bg-brand-green/10 border-brand-green/30 text-brand-green' : 'bg-gray-100 border-gray-300 text-gray-500'}`}>
-                        {accessible ? (courseCompleted ? 'Completado' : 'Disponible') : course.available ? 'Sin acceso' : 'Próximamente'}
+                        {accessible ? (courseCompleted ? 'Completado' : 'Disponible') : course.available ? 'Sin acceso' : 'En espera'}
                       </span>
                     </div>
                     <p className="text-xs text-gray-500 mt-2 leading-relaxed">{course.description}</p>
@@ -177,6 +228,7 @@ export default function LearningHub({ profile, modules, stats, onOpenCourse, onL
                   </div>
               )}
               </CourseWrapper>
+              </React.Fragment>
             );
           })}
         </div>
